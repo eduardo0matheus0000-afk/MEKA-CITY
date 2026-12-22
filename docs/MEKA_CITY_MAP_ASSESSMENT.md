@@ -340,3 +340,40 @@ As páginas de detalhes do portal continuam condicionando o download à entrada 
 4. Para cada ZIP obtido legitimamente, conferir `meta.xml`, XML de mapa, Lua, TXD/DFF/COL, dependências, coordenadas, `removeWorldModel`, ACL e licença antes de criar um resource separado.
 
 **Status:** pesquisa ampliada; nenhum mapa externo integrado. O workflow de validação da base no commit `68f5fa74ba28d589ec2cfb183fbb5d119617e8b9` concluiu com sucesso.
+
+
+## Oitava rodada — inventário real dos mapas do repositório
+
+Foi consultada a árvore Git recursiva do projeto e o conteúdo de `[maps]/exo_maps/meta.xml` e `removals.lua`.
+
+### Resultado da árvore
+- Foram encontrados **126 arquivos `.map`** dentro de `[maps]/exo_maps`, contando também a pasta `_old_unused`.
+- A pasta `_old_unused` contém versões antigas e mapas desativados; sua presença no repositório não significa que estejam carregados.
+- O arquivo `meta.xml` é a referência para saber quais mapas são carregados. Não ativar arquivos antigos só porque estão presentes na pasta.
+
+### Cobertura já existente no resource ativo
+O `meta.xml` atual já referencia mapas para:
+- **Serviços públicos:** prefeitura/câmara, LSPD e interiores, FBI, resgate e interior, prisão.
+- **Comércio e serviços:** mecânica, autoescola, concessionárias de carros/motos/barcos, lojas, jardinagem, peixaria, postos e transporte público.
+- **Infraestrutura e lazer:** aeroporto (duas versões referenciadas), pier, kartódromo, cinema, atrium, estacionamento subterrâneo, esgoto, estande de tiro e paraquedismo.
+- **Atividades e facções:** bancos/ATM, cassino/assaltos, gangues/facções, áreas de gangwar, pesca, logística e empregos.
+- **Correções do mundo:** bugfixes, correções de interiores e remoções específicas de objetos originais.
+
+### Risco de sobreposição confirmado
+O `removals.lua` ativo contém remoções pontuais de objetos originais em coordenadas de Los Santos, incluindo área do Atrium, uma luminária e outros ajustes. Portanto, qualquer novo pacote que remova prédios ou use `removeWorldModel` deve ser comparado com esse arquivo e com os mapas existentes. Não aplicar remoções genéricas de bairros inteiros.
+
+### Matriz de decisão atualizada
+| Área pretendida | Situação no resource ativo | Decisão |
+|---|---|---|
+| Hospital/resgate | Resgate e interior já carregados; mapas antigos de hospital existem em `_old_unused` | Não instalar outro hospital sem localizar e comparar o atual |
+| Delegacia | LSPD, interior e FBI carregados | Não duplicar; só avaliar substituição pontual |
+| Mecânica | `unternehmen/mechanic.map` carregado | Não instalar mecânica nova sobre ela |
+| Postos | `shop/Tankstellen.map` e `gasstation.map` carregados | Evitar duplicação |
+| Concessionária | Três mapas de autohaus/concessionária carregados | Não adicionar outra sem comparar locais |
+| Prefeitura | `cityhall.map` e `stadthalle.map` carregados | Manter por enquanto |
+| Garagem/estacionamento | `tiefgarage.map` carregado | Estacionamento externo pode ser candidato, após conferir coordenadas |
+| Mercado/restaurante | Há lojas e locais comerciais, mas não foi identificado um mercado geral dedicado no `meta.xml` | Candidato mais útil para próximo módulo, se o arquivo puder ser obtido e validado |
+| Estação de trem | Não identificada como mapa ativo no `meta.xml` | Candidato possível, ainda sujeito a acesso/licença e coordenadas |
+
+### Próxima ação técnica
+A próxima busca deve privilegiar recursos públicos que preencham lacunas reais (mercado/centro comercial/estação) em vez de novas versões de hospital, DP, mecânica ou posto. Cada recurso aprovado ficará em pasta própria e será adicionado ao `meta.xml` apenas após inspeção e teste. Nenhum mapa externo foi instalado nesta rodada.
