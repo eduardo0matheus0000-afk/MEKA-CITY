@@ -1,109 +1,43 @@
-# vRoleplay
+# MEKA CITY — São Paulo Roleplay
 
-[![Docker Image Build](https://github.com/eXo-OpenSource/mta-gamemode/actions/workflows/build-docker.yml/badge.svg)](https://github.com/eXo-OpenSource/mta-gamemode/actions/workflows/build-docker.yml)
-[![GitHub Release](https://img.shields.io/github/v/release/eXo-OpenSource/mta-gamemode?logo=github&logoColor=959DA5&labelColor=31373d)](https://github.com/eXo-OpenSource/mta-gamemode/releases)
-[![German README](https://img.shields.io/badge/German%20README-31373d?logo=googletranslate)](https://github.com/eXo-OpenSource/mta-gamemode/blob/master/docs/README_DE.md)
+**MEKA CITY** é um projeto de servidor Multi Theft Auto: San Andreas (MTA:SA), com proposta **Semi-RP moderno** e uma cidade inspirada em São Paulo.
 
+Este repositório parte do projeto open source **vRoleplay**, mantido originalmente por eXo-OpenSource. A base inclui sistemas de facções, empresas, atividades, casas, apartamentos, garagens, inventário, interface de celular e ferramentas administrativas.
 
-<p align="center">
-    <img src="./docs/images/exo-vrp.png" />
-</p>
+## Identidade do projeto
 
-<p align="center">
-vRoleplay is a real-life/roleplay game mode for <a href="https://multitheftauto.com/">Multi Theft Auto: San Andreas</a>, written in Lua.
-</p>
+- **Cidade:** MEKA CITY
+- **Ambientação:** São Paulo adaptada
+- **Estilo:** Semi-RP moderno
+- **Plataforma:** Multi Theft Auto: San Andreas
+- **Linguagem principal:** Lua
 
-### Features:
-- Factions
-    - Government Factions (Police Department, FBI, Army)
-        - Weapon and money trucks
-        - Maintaining order on the streets
-        - Prosecution of criminals
-    - Rescue Team
-        - Firefighting
-        - Rescueing of injured players
-    - Various Mafias and Gangs
-        - Gangwars
-        - Bankrobberies
-        - Weapon and drug trucks
-        - Airdrops
-    
-- Companies
-    - Driving School
-        - Issueing of driving licences to players
-    - San News
-        - Communication of news to players
-    - Mech and Tow
-        - Towing of illegally parked and broken down cars
-    - Public Transport
-        - Transportation of players and delivering new cars to dealerships
+## Estado atual
 
-- Private Companies/Gangs
-    - Vehicle sales/rental
-    - Store robberies
+Esta é a cópia inicial da base vRoleplay. A identidade e a configuração inicial do servidor estão sendo adaptadas para MEKA CITY. O mapa de São Paulo, os textos em português, as regras, os empregos, as facções e os demais sistemas ainda precisam ser configurados e testados antes da abertura pública.
 
-- Activities
-    - Fishing
-    - Casino
-    - Car tuning
-    - Jobs
-    - Sewers with secret casino and arms dealer
-    - Movie Theater
-    - Minigames
-    - Seasonal events (Easter, Halloween, Christmas, New Year)
+## Recursos herdados da base
 
-- Achievements
+- Facções governamentais, polícia, FBI e exército
+- Equipe de resgate e combate a incêndios
+- Gangues, máfias e atividades criminosas
+- Empresas, autoescola, notícias, mecânica e transporte
+- Pesca, cassino, empregos, tuning e minijogos
+- Casas, apartamentos, garagens e inventário
+- Interface de usuário com celular e aplicativos
+- Administração e editor de mapas
 
-- Houses/Apartments/Garages
+## Instalação e operação
 
-- Inventory
+A base original recomenda Docker e utiliza MariaDB. Antes de iniciar, configure as variáveis de ambiente obrigatórias descritas no `docker-compose.yml`. Não use senhas padrão em produção.
 
-- Self-treatment of wounds
+O servidor público precisa rodar em um computador ou serviço de hospedagem compatível, com portas de rede liberadas. O GitHub Actions serve para automação e builds; **não mantém o servidor MTA online 24 horas**.
 
-- Donation system
+## Créditos e licença
 
-- Extensive UI including mobile phone with various apps
+Este projeto é derivado de **vRoleplay** (eXo-OpenSource):
+https://github.com/eXo-OpenSource/mta-gamemode
 
-- Server Management
-    - Extensive administration features
-    - Integrated map editor
-    - Modding control
-    - Integration with Woltlab forums and control panel
+A base original é distribuída sob a licença **GNU AGPL v3.0**. Consulte [LICENSE](LICENSE) e mantenha os avisos de copyright e os termos da licença nas redistribuições.
 
-- And much more!
-
-## Installation
-
-### Docker (recommended)
-1. Install Docker
-
-2. Download `docker-compose.yml` and edit if necessary
-
-3. Command to start containers: 
-    ```
-    docker compose up -d
-    ```
-
-### Manual
-1. Download vRoleplay
-
-2. Download MariaDB Server and create a database for vRoleplay
-    
-2. Navigate to the resources folder and run:
-
-    Windows:
-    ```
-    mklink /J [vrp] "Path to vRoleplay folder (not vrp)"
-    ```
-
-    Linux/macOS:
-    ```
-    ln -s 'Path to vRoleplay folder (not vrp)' '[vrp]'
-    ```
-
-    This will create a symlink to the resource folder
-
-3. Copy the configuration template `config.ini.example` in `vrp/server/config/` to `config.ini` and fill in the necessary settings
-
-### Admin privileges
-After creating an ingame account, navigate to your database and search for your account in the `vrp_account` table. Change the `Rank` column to __9__ (Project Lead) to get admin privileges.
+A MEKA CITY é uma adaptação independente e não é afiliada ao projeto original.
