@@ -288,3 +288,30 @@ A inspeção foi iniciada pelas duas prioridades: Mecânica V5 e Oficina LS.
 A existência de uma página de recurso e de um botão de download não comprova a segurança ou compatibilidade do pacote. Os dois downloads prioritários ainda não puderam ser obtidos pelo ambiente de inspeção; por isso, nenhum ZIP foi aberto, nenhum script foi executado e nenhum arquivo externo foi copiado para o servidor.
 
 **Próximo passo:** continuar a triagem em fontes brasileiras com download público e arquivos acessíveis, priorizando resources MTA com meta.xml e scripts em texto legível. Manter o mapa original e os resources atuais intactos.
+
+
+## Sexta rodada — triagem ampliada de recursos brasileiros
+
+Nova consulta ao catálogo MTA Resources e ao MTA Brasil encontrou módulos adicionais para Los Santos. As páginas públicas foram verificadas, mas os pacotes ainda não foram abertos.
+
+### Catálogo MTA Resources
+- **MAPA MECANICA MTA** — https://www.mtaresources.com.br/resource/71-mapa-mecanica-mta — listado como mecânica em Los Santos; página de detalhe exige entrar na conta para liberar a ação de download.
+- **MAPA MECANICA V5** — https://mtaresources.com.br/resource/17 — permanece candidato, mas a página exige login para a ação de download. Comparar com V6 e outros mapas antes de selecionar uma única mecânica.
+- **MAPA HOSPITAL EM LS V7** — https://www.mtaresources.com.br/resource/228-mapa-hospital-em-ls-v7-mta-sa — página descreve hospital moderno para RP; download exige login.
+- **MAPA DELEGACIA** — https://www.mtaresources.com.br/resource/163-mapa-delegacia — página descreve delegacia moderna para RP; download exige login.
+- **MAPA CONCESSIONÁRIA** — https://www.mtaresources.com.br/resource/165-mapa-concessionaria — página descreve concessionária para RP; download exige login.
+- **Mapa Banco MTA:SA** — https://www.mtaresources.com.br/resource/221-mapa-banco-mtasa — página descreve banco para RP; requer inspeção do arquivo antes de uso.
+- O catálogo também lista Job Center, estacionamento, hospital, delegacia V1/V2/V3, base dos bombeiros, loja de roupas, oficina automotiva V2, estacionamento LS e mapas de lojas de assalto.
+
+### MTA Brasil — downloads públicos identificados, mas ainda não baixados
+- **Concessionária modelada** — https://www.mtabrasil.com.br/2020/03/mapa-modelado-concessionaria.html — a página identifica local em Los Santos perto da praia, diz que há arquivos adicionais removíveis e disponibiliza link para ZIP. O link direto identificado é https://site.mtabrasil.com.br/publicacoes/uploads/arquivos/mapa_modelado_concessionaria_1.zip; a tentativa de download pela ferramenta falhou.
+- **Mercado modelado** — https://www.mtabrasil.com.br/2020/03/mapa-modelado-mercado.html — local descrito perto da pizzaria do CJ; a página informa senha de extração na descrição do vídeo. O link direto identificado é https://site.mtabrasil.com.br/publicacoes/uploads/arquivos/mapa_modelado_mercado.zip; a tentativa de download pela ferramenta falhou.
+- **Fleeca Bank** — https://www.mtabrasil.com.br/2020/03/mapa-modelado-fleeca-bank.html — banco próximo à pista de skate; a publicação informa script opcional e senha de extração na descrição do vídeo. Não baixar/usar o script sem revisão.
+- A concessionária da loja MTA Brasil https://site.mtabrasil.com.br/loja/produto/visualizar/798-concessionaria-em-los-santos é paga (R$ 15 na página consultada), então fica fora do escopo gratuito atual.
+
+### Decisão desta rodada
+1. Ampliar a lista de candidatos brasileiros: concessionária, mercado, banco, hospital, delegacia, Job Center, bombeiros e estacionamento.
+2. Não tratar contagem de visualizações/downloads ou o rótulo de "download seguro" do portal como prova de segurança, autoria, licença ou compatibilidade.
+3. As páginas do catálogo MTA Resources exigem login para liberar downloads; não foi possível inspecionar ZIPs por essa via.
+4. Os ZIPs antigos do MTA Brasil foram identificados, mas o download direto falhou no ambiente. Não foram abertos nem copiados para o repositório.
+5. Manter os recursos existentes e o mapa original intactos. Próxima prioridade: obter arquivos de fontes com acesso direto, licença/autorização clara e conteúdo inspecionável; começar pelos mapas de concessionária/mercado/banco e comparar coordenadas com exo_maps.
