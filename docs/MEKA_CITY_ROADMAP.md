@@ -32,7 +32,7 @@ Transformar a cópia da base vRoleplay em um servidor MTA:SA de **Semi-RP modern
 - [ ] Substituir marcas e links do servidor original quando aparecerem na interface.
 
 ### 3. Mapa e ambientação
-- [ ] Inventariar os mapas herdados e identificar dependências.
+- [x] Inventariar os mapas herdados e identificar dependências iniciais (ver `docs/MEKA_CITY_MAP_ASSESSMENT.md`).
 - [ ] Definir bairros e zonas de São Paulo adaptada.
 - [ ] Planejar spawn inicial, prefeitura, hospital, delegacia, mecânicas, lojas e empregos.
 - [ ] Criar/instalar mapa compatível com GTA:SA e testar colisões, streaming e desempenho.
