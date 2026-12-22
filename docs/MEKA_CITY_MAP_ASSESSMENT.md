@@ -315,3 +315,28 @@ Nova consulta ao catálogo MTA Resources e ao MTA Brasil encontrou módulos adic
 3. As páginas do catálogo MTA Resources exigem login para liberar downloads; não foi possível inspecionar ZIPs por essa via.
 4. Os ZIPs antigos do MTA Brasil foram identificados, mas o download direto falhou no ambiente. Não foram abertos nem copiados para o repositório.
 5. Manter os recursos existentes e o mapa original intactos. Próxima prioridade: obter arquivos de fontes com acesso direto, licença/autorização clara e conteúdo inspecionável; começar pelos mapas de concessionária/mercado/banco e comparar coordenadas com exo_maps.
+
+
+## Sétima rodada — novos módulos brasileiros e conferência da base ativa
+
+A árvore atual de `[maps]/exo_maps/meta.xml` foi conferida diretamente no repositório. Ela já carrega, entre outros, prefeitura, banco/ATM, prisão, delegacia/LSPD e interior, FBI, resgate e interior, mecânica, autoescolas, concessionárias, transporte público, empregos, postos, aeroporto, lojas, atrium, cinema, pier e correções do mapa. Isso reforça que a MEKA CITY deve substituir módulos pontuais somente após comparar localização e função; não devemos instalar várias versões do mesmo tipo de prédio.
+
+### Novos candidatos no catálogo brasileiro MTA Resources
+
+- **Mapa MTA:SA — Train Station** — https://www.mtaresources.com.br/resource/216-mapa-mtasa-train-station — estação de trem personalizada para RP; candidato complementar, mas verificar se conflita com estação/infraestrutura já existente.
+- **Mapa LS Car Parking** — https://www.mtaresources.com.br/resource/224-mapa-ls-car-parking-mta — estacionamento em Los Santos; a página informa posição aproximada X=1213.71, Y=-1412.42, Z=13.35. Comparar com estacionamentos e mapas já carregados.
+- **Mapa MTA:SA — Garagem** — https://www.mtaresources.com.br/resource/217-mapa-mtasa-garagem — garagem personalizada; possível complemento, condicionado a coordenadas e colisões.
+- **MAPA ESTACIONAMENTO V2** — https://www.mtaresources.com.br/resource/18-mapa-estacionamento-v2 — outra versão de estacionamento; não escolher junto com LS Car Parking sem comparação.
+- **MAPA LOJINHA DE COMIDA V1**, **Mapa McDonald's MTA**, **MAPA POSTO DE GASOLINA V2**, **MAPA LOJINHAS**, **MAPA PRISÃO LV**, **MAPA ARMUNATION** e **PACK DE FAVELAS MTA** aparecem no catálogo de mapas, página 5: https://www.mtaresources.com.br/resources?category=mapas&page=5. O pack de favelas anuncia seis áreas e teleporte; precisa revisar scripts de teleporte e coordenadas, e confirmar se todas as áreas ficam em Los Santos.
+- **MAPA BASE DOS BOMBEIROS**, **MAPA DELEGACIA V1/V2**, **MAPA HOSPITAL V1** e **MAPA LOJA DE ROUPAS** aparecem na página 7: https://www.mtaresources.com.br/resources?category=mapas&page=7. A base atual já carrega resource de resgate e delegacia; só considerar substituição após inspeção e comparação.
+
+### Acesso e decisão
+As páginas de detalhes do portal continuam condicionando o download à entrada na conta. A descrição pública não permite verificar ZIP, autoria técnica, licença, dependências, scripts, coordenadas ou colisões. Nenhum arquivo foi baixado ou instalado nesta rodada. Não contornar autenticação nem executar scripts de terceiros.
+
+### Próxima ordem de trabalho
+1. Continuar usando Los Santos original e preservar `exo_maps`.
+2. Priorizar um módulo ainda não coberto ou claramente melhor que o atual: estação/estacionamento/garagem/mercado.
+3. Não duplicar hospital, delegacia, bombeiros, mecânica, posto ou prisão sem comparação técnica.
+4. Para cada ZIP obtido legitimamente, conferir `meta.xml`, XML de mapa, Lua, TXD/DFF/COL, dependências, coordenadas, `removeWorldModel`, ACL e licença antes de criar um resource separado.
+
+**Status:** pesquisa ampliada; nenhum mapa externo integrado. O workflow de validação da base no commit `68f5fa74ba28d589ec2cfb183fbb5d119617e8b9` concluiu com sucesso.
