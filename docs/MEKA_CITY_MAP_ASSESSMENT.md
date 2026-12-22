@@ -44,3 +44,47 @@ Esses nomes são o planejamento da MEKA CITY, não áreas já construídas.
 ## Próxima entrega
 
 Montar uma matriz de compatibilidade dos mapas candidatos e selecionar uma opção com origem/licença verificáveis. Nenhum mapa externo será instalado automaticamente apenas porque há um botão de download disponível.
+
+
+## Segunda rodada — mapas prontos da comunidade MTA
+
+### Candidato A: Custom City Island (Reiko)
+- Página oficial: https://community.multitheftauto.com/index.php?id=18661&p=resources&s=details
+- Tópico original: https://forum.multitheftauto.com/topic/134496-map-custom-city-island-free-download/
+- Autor identificado: Reiko; publicado em 22/02/2022.
+- O autor declara que o mapa é aberto à comunidade e pode ser usado em qualquer gamemode. Pede que os arquivos não sejam republicados em outros sites; compartilhar a página oficial é permitido.
+- Conteúdo declarado: 1.622 objetos, aeroporto, praias, pontes, docas, fábricas, bombeiros, hospital, posto, estacionamento, delegacia, restaurantes, área comercial, arranha-céus, subúrbio e armazéns.
+- Instalação descrita: resource `Custom-City-LS` na pasta de resources do servidor.
+- Coordenadas: X=2904, Y=-792, Z=11.
+
+**Avaliação MEKA CITY:** candidato promissor para região extra/piloto ou referência de estruturas, mas não é São Paulo e não substitui diretamente o mapa principal. Antes de importar, baixar pela página oficial e inspecionar ZIP, `meta.xml`, mapas, texturas, colisões, scripts e coordenadas. Não republicar o pacote; manter créditos e link do autor.
+
+### Candidato B: MTA Vice City (BlueEagle12)
+- Repositório: https://github.com/BlueEagle12/MTA-Vice-City
+- Conversão do mapa completo de Vice City para MTA:SA, com ruas, edifícios, água e objetos ambientais.
+- Exige EagleLoader para carregamento dinâmico de modelos/texturas.
+- README consultado não apresenta licença explícita; repositório é muito grande (mais de 400 MB na listagem consultada).
+
+**Avaliação:** não integrar agora. É uma cidade completa, mas não representa São Paulo, exige dependência adicional e ainda precisa de licença confirmada.
+
+### Candidato C: MTA Liberty City (BlueEagle12)
+- Repositório: https://github.com/BlueEagle12/MTA-Liberty-City
+- Conversão de Liberty City com três ilhas, ruas, pontes, água e cenário.
+- Exige EagleLoader e Radar_Core.
+- README consultado não apresenta licença explícita.
+
+**Avaliação:** não integrar agora. Manter apenas como referência técnica até esclarecer licença e dependências.
+
+### Candidato D: Avenida Paulista — MTA Brasil
+- Página: https://www.mtabrasil.com.br/2020/01/mta-saavpaulista-sao-paulo.html
+- Publicação de 2020 atribuída a P4nda Mapper, mas há comentários questionando a autoria/créditos.
+- Licença ou autorização de redistribuição não confirmadas.
+
+**Avaliação:** manter em quarentena; não importar até confirmar procedência e permissão.
+
+## Decisão da rodada
+1. Melhor candidato com permissão de uso declarada e origem identificada: **Custom City Island**, somente como região extra/piloto, não como mapa final de São Paulo.
+2. Vice City e Liberty City ficam como referências técnicas, sem integração.
+3. Avenida Paulista continua bloqueada por dúvida de autoria/licença.
+4. Nenhum arquivo externo foi copiado para o repositório nesta rodada. Próxima etapa: obter o ZIP do candidato A pela página oficial e fazer inspeção estática.
+5. Preservar o mapa atual até haver alternativa testada e compatível.
