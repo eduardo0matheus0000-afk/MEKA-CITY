@@ -1,0 +1,37 @@
+name: MEKA CITY - validação da base
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-lua:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar Lua 5.1
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3 lua5.1
+
+      - name: Verificar sintaxe Lua
+        run: python3 build/lint.py
+
+      - name: Compilar recursos vRoleplay
+        run: |
+          chmod +x tools/luac_mta
+          python3 build/buildscript.py --branch master
+
+      - name: Confirmar arquivos compilados
+        run: |
+          test -s vrp_build/meta.xml
+          test -s vrp_build/server.luac
+          test -s vrp_build/client.luac
