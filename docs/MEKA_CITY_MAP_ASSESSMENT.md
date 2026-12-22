@@ -116,3 +116,50 @@ O objetivo confirmado é manter **a cidade original de Los Santos inteira** como
 5. Não substituir a cidade inteira por uma conversão parcial apresentada como "full map".
 
 Nenhum pacote externo foi instalado nesta etapa.
+
+
+## Terceira rodada — pacotes de expansão para Los Santos original
+
+Objetivo mantido: **Los Santos original inteira como mapa principal**, com melhorias comunitárias instaladas em camadas. Nenhum mapa de outra cidade será usado como substituto.
+
+### Candidato 1: LS Upgrade 1 — tankists
+- Tópico do autor: https://forum.multitheftauto.com/topic/132437-ls-upgrade-1/
+- Download anunciado pelo autor: https://www.mediafire.com/file/12w5wag9r5go3q0/ls-upgrade.rar/file
+- Publicação de 08/09/2021.
+- O autor descreve mapeamentos adicionais para servidores Roleplay em torno de Los Santos: trailer park e casas, mercado, hotéis alugáveis, território inacabado, garagem, serviço automotivo e armazéns.
+- É uma expansão de pontos específicos, não um mapa completo.
+- **Status:** candidato prioritário para inspeção do pacote e compatibilidade MTA. Ainda não baixado nem instalado; verificar arquivos, meta.xml, autoria, permissões, objetos e colisões antes da integração.
+
+### Candidato 2: Realistic San Andreas — Part 1 Los Santos (_AnGr_)
+- Página: https://libertycity.net/files/gta-san-andreas/85826-realistic-san-andreas-part-1-los-santos.html
+- Publicado em 11/04/2015; arquivo indicado com 3,31 MB e autor identificado.
+- O autor descreve pelo menos 150 objetos adicionais concentrados no Ghetto e em áreas comerciais: bancos, lixeiras, cestas de basquete, outdoors e pequenos parques.
+- O projeto foi pensado em partes para dar realismo ao mapa do estado; não é uma cobertura completa de Los Santos.
+- A página o classifica como multiplayer GTA SA, mas não prova compatibilidade direta com o formato resource MTA.
+- **Status:** candidato secundário. Exige inspeção/conversão para resource MTA e confirmação de licença/permissão de uso em servidor.
+
+### Candidato 3: LS Police Department — EfsaneALbayraK
+- Página oficial MTA: https://community.multitheftauto.com/index.php?id=18178&p=resources&s=details
+- Mapeamento localizado em frente à delegacia LSPD; o autor cita Roleplay/Freeroam.
+- **Status:** possível complemento pontual, não mapa geral. Conferir versão e colisões.
+
+### Candidato 4: Shopping RP com elevador — Meneses
+- Página MTA Brasil: https://www.mtabrasil.com.br/2019/12/mapa-shopping-rp-com-elevador.html
+- Prédio de seis andares com banco, autoescola, loja de skins, academia, conveniência e dormitórios, perto da pista de skate/hospital de Los Santos.
+- O post descreve arquivos editáveis e sistema de elevador separado.
+- **Status:** complemento interessante para centro comercial/serviços, mas a publicação é antiga; link e autorização de uso precisam ser verificados.
+
+### Candidato 5: GTASA-Los-Santos-v2
+- Mantido como candidato de maior abrangência declarada, porém a inspeção anterior encontrou apenas duas cenas Assetify (LPW_Bolge_1 e LPW_Bolge_2), sem comprovação de cobertura integral de todos os bairros e sem licença explícita.
+- **Status:** não aprovado para instalação até confirmar escopo, licença e dependência.
+
+### Itens descartados ou não compatíveis
+- `RP-Server with many objects` (377,64 MB): listado em categoria multiplayer de GTA SA, mas a descrição usa arquivos Pawn/SA-MP e não confirma resource MTA. Não importar diretamente.
+- `HQ Los Santos Custom Territory Mapping Pack [SA-MP]`: explicitamente destinado a SA-MP/Modloader, não a MTA. Não importar sem conversão e permissão.
+- `MTA:SA [RACE] +100 Map Pack`: pacote voltado a pistas de corrida, não a melhorias de cidade/Roleplay.
+- `MapTogether`: ferramenta de edição que requer Windows e GTA SA instalado; não é pacote de mapa pronto e não atende à execução atual pelo GitHub.
+
+### Conclusão da rodada
+Ainda não foi encontrado um único pacote gratuito, com licença clara e compatibilidade MTA comprovada, que entregue Los Santos inteira já reformulada. A abordagem mais sólida é combinar expansões comunitárias por região sobre o mapa original, após inspeção individual. O primeiro pacote a tentar validar é **LS Upgrade 1**, por ser explicitamente feito para Roleplay em Los Santos e cobrir várias áreas úteis.
+
+Nenhum arquivo de terceiros foi instalado ou copiado para o servidor nesta rodada.
