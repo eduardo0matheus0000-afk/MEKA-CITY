@@ -88,3 +88,31 @@ Montar uma matriz de compatibilidade dos mapas candidatos e selecionar uma opç�
 3. Avenida Paulista continua bloqueada por dúvida de autoria/licença.
 4. Nenhum arquivo externo foi copiado para o repositório nesta rodada. Próxima etapa: obter o ZIP do candidato A pela página oficial e fazer inspeção estática.
 5. Preservar o mapa atual até haver alternativa testada e compatível.
+
+
+## Direcionamento atualizado — Los Santos completa com melhorias de RP
+
+O objetivo confirmado é manter **a cidade original de Los Santos inteira** como mundo principal e aplicar melhorias de Roleplay sobre ela. Não usar uma ilha isolada nem trocar a cidade por Vice City/Liberty City.
+
+### Candidato avaliado: GTASA-Los-Santos-v2
+- Repositório: https://github.com/game-model-mapping/GTASA-Los-Santos-v2
+- README declara que a região de Los Santos foi revisada para servidores Roleplay e que o projeto usa Assetify Library.
+- Inspeção da árvore Git: 93 entradas no total (64 arquivos e 29 diretórios); contém README, duas cenas `LPW_Bolge_1` e `LPW_Bolge_2` com TXD, DFF, COL e texturas, além de um script `removeWorldModel`.
+- Não contém uma licença explícita na raiz/árvore examinada.
+- A instalação exige Assetify Library.
+- O conteúdo encontrado demonstra um pacote de cenas/modelos e remoções do mapa original, mas não comprova que seja uma revisão integral de todos os bairros de Los Santos. O README não lista distritos cobertos nem descreve o escopo das duas cenas.
+
+**Decisão:** candidato para inspeção visual e técnica, mas NÃO aprovado como mapa completo e NÃO importar ainda. Exigir confirmação de licença/autorização, versão compatível da Assetify Library, análise das duas cenas, posições/colisões e comparação visual da cobertura.
+
+### Referências adicionais
+- `LS Upgrade 1` (tankists, 2021): pacote de mapeamentos adicionais para Roleplay em torno de Los Santos, com trailer park, casas, mercado, hotéis, garagem, oficina e armazéns. É expansão de locais, não substituição completa da cidade. Página: https://forum.multitheftauto.com/topic/132437-ls-upgrade-1/
+- MTA Roleplay (servidor comunitário): descreve uso de objetos e NPCs adicionais no mapa de Los Santos, mas não disponibiliza publicamente um pacote completo para instalação. Página: https://mtaroleplay.com/page/about/
+
+### Direção de implementação
+1. Manter o mapa-base original de Los Santos.
+2. Preservar os mapas e interiores existentes em `[maps]/exo_maps` até mapear sobreposições.
+3. Buscar pacotes comunitários de expansão por distrito/área, com licença e arquivos disponíveis.
+4. Integrar os pacotes em resources separados e validar colisões, remoções do mundo, interiores e coordenadas.
+5. Não substituir a cidade inteira por uma conversão parcial apresentada como "full map".
+
+Nenhum pacote externo foi instalado nesta etapa.
