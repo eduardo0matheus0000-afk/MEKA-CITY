@@ -257,3 +257,34 @@ A pesquisa passa a priorizar publicações brasileiras, instruções em portugu�
 6. Uma favela/base de facção, após validar localização e equilíbrio.
 
 **Decisão:** priorizar a comunidade brasileira e materiais em português. Nenhum pacote foi instalado ainda; a próxima etapa é inspecionar um pacote de cada vez, começando pela mecânica V5 e Oficina LS. O mapa original e os resources atuais permanecem preservados.
+
+
+## Quinta rodada — inspeção de acesso aos downloads brasileiros
+
+A inspeção foi iniciada pelas duas prioridades: Mecânica V5 e Oficina LS.
+
+### MAPA MECANICA V5 — Creidos Bigs Community
+- Página consultada: https://mtaresources.com.br/resource/17
+- A página confirma que é um mapa de mecânica em Los Santos, anunciado como otimizado e leve.
+- A página pública não expõe diretamente o ZIP: a ação disponível exige entrar com Discord.
+- **Resultado:** conteúdo interno ainda não inspecionado. Não é possível confirmar meta.xml, coordenadas, scripts, modelos, dependências, licença ou compatibilidade apenas pela página.
+- **Decisão:** manter como candidato, sem baixar/instalar por enquanto. A versão V6 também aparece no catálogo e deverá ser comparada antes de escolher uma versão.
+
+### MAPA Oficina LS — [M]ister
+- Página consultada: https://www.mtabrasil.com.br/2022/05/mapa-oficina-ls.html
+- A publicação descreve uma oficina construída em Los Santos, com portão principal e portão da garagem controlados por ACL/comando.
+- O link de download aponta para mapa_oficina_ls.zip, hospedado pelo próprio site MTA Brasil.
+- A tentativa de obter o ZIP pelo ambiente de inspeção não foi concluída; portanto, o conteúdo do arquivo permanece não verificado.
+- A própria publicação alerta para não conceder privilégios administrativos a mods desconhecidos, especialmente compilados.
+- **Resultado:** candidato com página e autoria identificadas, mas scripts, ACL, coordenadas, licença e integridade do ZIP ainda não inspecionados.
+- **Decisão:** não instalar até obter o arquivo e revisar seu conteúdo.
+
+### Hospital V2 — alternativa brasileira
+- Página consultada: https://www.mtaresources.com.br/resource/7-mapa-hospital-v2
+- A página confirma um mapa hospitalar em Los Santos, mas também exige acesso via Discord para a ação de download.
+- **Resultado:** pacote não inspecionado; comparar com os hospitais existentes em [maps]/exo_maps antes de qualquer escolha.
+
+### Conclusão técnica
+A existência de uma página de recurso e de um botão de download não comprova a segurança ou compatibilidade do pacote. Os dois downloads prioritários ainda não puderam ser obtidos pelo ambiente de inspeção; por isso, nenhum ZIP foi aberto, nenhum script foi executado e nenhum arquivo externo foi copiado para o servidor.
+
+**Próximo passo:** continuar a triagem em fontes brasileiras com download público e arquivos acessíveis, priorizando resources MTA com meta.xml e scripts em texto legível. Manter o mapa original e os resources atuais intactos.
