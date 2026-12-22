@@ -21,6 +21,7 @@ Transformar a cópia da base vRoleplay em um servidor MTA:SA de **Semi-RP modern
 - [x] Remover e-mail e senha herdados da configuração do servidor.
 - [x] Trocar os valores padrão inseguros do Docker por variáveis obrigatórias.
 - [x] Remover o endereço padrão do fórum da configuração de exemplo.
+- [x] Criar workflow automático de validação Lua e compilação da base.
 - [ ] Executar build completo e corrigir erros encontrados.
 - [ ] Validar a inicialização do MTA e a conexão com MariaDB.
 
