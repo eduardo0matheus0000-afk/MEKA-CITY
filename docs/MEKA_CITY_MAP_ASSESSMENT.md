@@ -163,3 +163,97 @@ Objetivo mantido: **Los Santos original inteira como mapa principal**, com melho
 Ainda não foi encontrado um único pacote gratuito, com licença clara e compatibilidade MTA comprovada, que entregue Los Santos inteira já reformulada. A abordagem mais sólida é combinar expansões comunitárias por região sobre o mapa original, após inspeção individual. O primeiro pacote a tentar validar é **LS Upgrade 1**, por ser explicitamente feito para Roleplay em Los Santos e cobrir várias áreas úteis.
 
 Nenhum arquivo de terceiros foi instalado ou copiado para o servidor nesta rodada.
+
+
+## Quarta rodada — prioridade para a comunidade brasileira (PT-BR)
+
+A pesquisa passa a priorizar publicações brasileiras, instruções em português e recursos feitos especificamente para MTA:SA. Los Santos original continua como mundo principal; os itens abaixo são módulos de melhoria.
+
+### Recursos brasileiros encontrados
+
+1. **MAPA MECÂNICA V5 — Creidos Bigs Community**
+   - https://mtaresources.com.br/resource/17
+   - Modelagem de mecânica em Los Santos, anunciada como otimizada e leve.
+   - **Status:** prioridade para inspeção; confirmar autoria, licença, arquivos e dependências.
+
+2. **MAPA HOSPITAL V2**
+   - https://www.mtaresources.com.br/resource/7-mapa-hospital-v2
+   - Hospital em Los Santos.
+   - **Status:** comparar com o hospital existente em `exo_maps`; evitar duplicação.
+
+3. **Mapa Oficina LS — [M]ister**
+   - https://www.mtabrasil.com.br/2022/05/mapa-oficina-ls.html
+   - Oficina em Los Santos; publicação menciona portões controlados por ACL.
+   - **Status:** inspecionar scripts e permissões antes de usar.
+
+4. **Mapa modelado — Concessionária**
+   - https://www.mtabrasil.com.br/2020/03/mapa-modelado-concessionaria.html
+   - Concessionária perto da praia de Los Santos.
+   - **Status:** validar download, arquivos e coordenadas.
+
+5. **Mapa modelado — Fleeca Bank**
+   - https://www.mtabrasil.com.br/2020/03/mapa-modelado-fleeca-bank.html
+   - Banco perto da pista de skate; publicação menciona script opcional.
+   - **Status:** inspecionar e manter scripts separados.
+
+6. **Shopping RP com elevador — Meneses**
+   - https://www.mtabrasil.com.br/2019/12/mapa-shopping-rp-com-elevador.html
+   - Seis andares: banco, autoescola, loja de roupas, academia, conveniência e dormitórios.
+   - **Status:** verificar dependências e elevador.
+
+7. **Favela para Roleplay — DaddyMapper**
+   - https://www.mtabrasil.com.br/2021/01/mtasa-mapa-favela.html
+   - Mapa de favela com autor identificado e vídeo demonstrativo.
+   - **Status:** conferir localização, colisões e permissões.
+
+8. **Favela com base do PCC**
+   - https://www.mtabrasil.com.br/2023/02/favela-com-base-do-pcc.html
+   - Publicação descreve favela de grande porte e base de porte médio.
+   - **Status:** conferir coordenadas antes de considerar.
+
+9. **Favela para Roleplay**
+   - https://www.mtabrasil.com.br/2022/02/favela-pra-roleplay.html
+   - Casas, base privada, spawns e arquivos adicionais de skins/veículo.
+   - **Status:** separar mapa, scripts e modelos adicionais.
+
+10. **Mapa modelado — Mercado**
+    - https://www.mtabrasil.com.br/2020/03/mapa-modelado-mercado.html
+    - Mercadinho em Los Santos, perto da pizzaria do CJ.
+    - **Status:** candidato para inspeção.
+
+11. **Mapa Respawn HP Los Santos**
+    - https://www.mtabrasil.com.br/2019/04/mapa-respawn-hp-los-santos.html
+    - Pequeno mapeamento no segundo hospital.
+    - **Status:** baixa prioridade; pode conflitar com hospitais/spawns existentes.
+
+12. **Mapa DP RP — MapperCity**
+    - https://www.mtabrasil.com.br/2020/04/mtasa-mapa-dp-rp.html
+    - Complemento em frente ao departamento policial; comentários na página indicam link indisponível.
+    - **Status:** não priorizar até localizar download funcional.
+
+13. **Praça em frente à delegacia**
+    - https://www.mtabrasil.com.br/2021/04/mapa-praca-em-frente-delegacia-de-los.html
+    - A publicação indica arquivo leve e vídeo demonstrativo.
+    - **Status:** conferir senha, download e dependências.
+
+14. **Delegacia V3 / Hospital LS / Job Center / Estacionamento**
+    - Catálogo: https://www.mtaresources.com.br/resources?category=mapas&page=6
+    - O catálogo brasileiro lista várias versões de mapas úteis para RP.
+    - **Status:** fazer triagem individual, não importar o catálogo inteiro.
+
+### Alertas e plano de validação
+- Publicações antigas podem ter links externos expirados, senhas de extração ou permissões pouco claras.
+- Não conceder ACL administrativa a recursos desconhecidos.
+- Não executar scripts de banco, portões, elevadores, spawns ou ACL sem revisão.
+- Inspecionar ZIP/RAR, `meta.xml`, XML, Lua, TXD/DFF/COL, dependências, coordenadas, colisões e chamadas a `removeWorldModel`.
+- Comparar cada pacote com `[maps]/exo_maps` para evitar objetos duplicados.
+
+### Prioridade MEKA CITY
+1. Mecânica V5 e Oficina LS.
+2. Hospital LS, escolhendo apenas um pacote compatível.
+3. Delegacia e praça da DP.
+4. Concessionária, banco e mercado.
+5. Shopping RP e Job Center.
+6. Uma favela/base de facção, após validar localização e equilíbrio.
+
+**Decisão:** priorizar a comunidade brasileira e materiais em português. Nenhum pacote foi instalado ainda; a próxima etapa é inspecionar um pacote de cada vez, começando pela mecânica V5 e Oficina LS. O mapa original e os resources atuais permanecem preservados.
