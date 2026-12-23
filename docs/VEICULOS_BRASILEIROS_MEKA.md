@@ -15,6 +15,8 @@ Substituir gradualmente os cinco veículos originais provisórios do catálogo d
 | Saveiro GL | [MTA Brasil — Saveiro GL](https://www.mtabrasil.com.br/2017/03/mod-carro-saveiro-gl.html) | Publicação informa 1,56 MB e diz que o autor original consta nas configurações do mod. | Aguardar inspeção do ZIP, identificação do autor e permissão. |
 | Saveiro Cross | [MTA Brasil — Saveiro Cross Fixa](https://www.mtabrasil.com.br/2018/06/mta-sa-saveiro-cross-fixa.html) | Publicação atribui edição a +Homer; indica substituição do ID 543. | Aguardar confirmação do autor original, licença e teste de ID. |
 | Saveiro G7 | [MTA Brasil — Saveiro G7](https://www.mtabrasil.com.br/2018/08/saveiro-g7.html) | Página lista download externo e postagem por [M]ister; autoria original não está clara no resumo. | Não integrar até esclarecer direitos. |
+| Saveiro Surf fixa + som | [MTA Brasil — Saveiro Surf](https://www.mtabrasil.com.br/2018/06/mta-sa-saveiro-surf-fixasom-by-homer.html) | Publicação atribui edição a GRAVE BRASIL MUSIC / +Homer e declara que libera o trabalho mantendo créditos; autoria/licença do modelo-base ainda precisa ser confirmada. | Candidata prioritária para pedir autorização/confirmar créditos. |
+| Saveiro G3 Paredão | [MTA Brasil — Saveiro G3 Paredão](https://www.mtabrasil.com.br/2015/12/mta-play-saveiro-g3-paredao.html) | Publicação atribui o trabalho a Dr 8!20; não informa licença explícita de redistribuição. | Candidata secundária; pedir autorização antes de empacotar. |
 | Gol G4 | [MTA Brasil — Gol G4](https://www.mtabrasil.com.br/2019/02/veiculo-gol-g4.html) | Publicação indica autor desconhecido. | Rejeitado por enquanto: autoria não identificada. |
 | Gol G5 | [MTA Brasil — Gol G5](https://www.mtabrasil.com.br/2019/02/veiculo-gol-g5.html) | Publicação indica autor desconhecido. | Rejeitado por enquanto: autoria não identificada. |
 | Gol G5 com som | [MTA Brasil — Gol G5 com som](https://www.mtabrasil.com.br/2020/05/mtasa-gol-g5-com-som.html) | Publicação indica autor desconhecido e substituição do ID 410. | Rejeitado por enquanto: autoria não identificada. |
@@ -61,5 +63,11 @@ A estrutura acima é um padrão futuro, não indica que os arquivos de veículos
 - Nunca conceder ACL Admin a um resource de terceiros. Revisar cada pedido de ACL individualmente.
 - Manter o catálogo da concessionária separado do sistema de carregamento de modelos: preço/nome/ID comercial não devem ser confundidos com o ID técnico do modelo GTA/MTA.
 
+## Resultado da investigação adicional
+- A página da Saveiro GL aponta para uma publicação de Cabine Mods MTA e informa que o autor original está nas configurações do mod. A página de origem não ficou acessível na consulta atual; portanto, ainda não foi possível identificar o titular nem conferir o arquivo.
+- A Saveiro Surf fixa + som é o melhor contato editorial encontrado: o post atribui a edição a GRAVE BRASIL MUSIC / +Homer e diz que o autor libera o carro mantendo créditos. Isso não comprova, por si só, os direitos sobre o modelo-base.
+- A Saveiro G3 Paredão identifica Dr 8!20 como autor/postador, mas não declara uma licença de redistribuição.
+- As Saveiros G2/G4 e algumas outras opções consultadas foram explicitamente listadas como autor desconhecido; ficam fora da seleção aprovada.
+
 ## Próxima validação necessária
-O primeiro candidato a inspecionar é a Saveiro GL, pois a página ao menos informa onde identificar o autor original. Sem os arquivos e a confirmação de direitos, ela permanece apenas candidata e não deve ser anunciada como integrada.
+Prioridade A: identificar e contatar o autor da Saveiro GL e o responsável pela edição da Saveiro Surf. Solicitar autorização expressa para uso no servidor MEKA CITY e distribuição automática aos jogadores, preservando créditos. Até receber resposta e inspecionar os arquivos, nenhuma delas deve ser integrada.
