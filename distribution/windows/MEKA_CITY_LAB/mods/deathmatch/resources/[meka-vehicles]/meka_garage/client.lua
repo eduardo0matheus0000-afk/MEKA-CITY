@@ -1,5 +1,5 @@
 local sw,sh=guiGetScreenSize()
-local ui={open=false,mode="catalog",catalog={},owned={},selected=nil,msg="",msgUntil=0}
+local ui={open=false,mode="catalog",catalog={},owned={},selected=nil,offset=0,msg="",msgUntil=0}
 local p={}
 local function layout()
  sw,sh=guiGetScreenSize()
@@ -10,7 +10,7 @@ local function layout()
 end
 local function closeUI() ui.open=false;showCursor(false) end
 local function openUI(mode)
- ui.open=true;ui.mode=mode or "catalog";ui.selected=nil;ui.msg=""
+ ui.open=true;ui.mode=mode or "catalog";ui.selected=nil;ui.offset=0;ui.msg=""
  layout();showCursor(true)
  if ui.mode=="owned" then triggerServerEvent("mekaGarage:requestOwned",resourceRoot) end
 end
@@ -60,7 +60,7 @@ local function draw()
  p.rowHit={}
  local startY=ly+38*s
  local maxRows=math.max(1,math.floor((p.listH-42*s)/(p.rowH+5*s)))
- local first=ui.selected and ui.selected>maxRows and ui.selected-maxRows+1 or 1
+ local first=math.max(1,math.min(ui.offset+1,math.max(1,#data-maxRows+1)))
  for i=first,math.min(#data,first+maxRows-1) do
   local item=data[i];local ry=startY+(i-first)*(p.rowH+5*s)
   local selected=ui.selected==i
@@ -121,7 +121,10 @@ addEventHandler("onClientClick",root,function(btn,state)
  for i,r in pairs(p.rowHit or {}) do if inside(r.x,r.y,r.w,r.h) then ui.selected=i;break end end
 end)
 addEventHandler("onClientKey",root,function(key,press)
- if ui.open and press and key=="escape" then cancelEvent();closeUI() end
+ if not ui.open or not press then return end
+ if key=="escape" then cancelEvent();closeUI();return end
+ if key=="mouse_wheel_down" then ui.offset=math.min(math.max(0,#rows()-1),ui.offset+1)
+ elseif key=="mouse_wheel_up" then ui.offset=math.max(0,ui.offset-1) end
 end)
 addEvent("mekaGarage:open",true)
 addEventHandler("mekaGarage:open",resourceRoot,function(catalog) ui.catalog=catalog or {};openUI("catalog") end)
