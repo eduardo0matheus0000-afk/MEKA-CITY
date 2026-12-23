@@ -182,6 +182,102 @@ addEventHandler("mekaGarage:requestTestDrive", resourceRoot, function(id)
     end, 60000, 1, player, vehicle)
 end)
 
+
+-- Lista privada dos veiculos da conta autenticada.
+addEvent("mekaGarage:requestOwned", true)
+addEventHandler("mekaGarage:requestOwned", resourceRoot, function()
+    local player = client
+    if not isElement(player) or not connection then return end
+    local accountName = getAccountKey(player)
+    if not accountName then
+        notify(player, "Faca login para acessar sua garagem.")
+        return
+    end
+    local rows = getOwnedRows(accountName)
+    local owned = {}
+    for _, row in ipairs(rows) do
+        owned[#owned + 1] = {
+            id = tonumber(row.id),
+            model = tonumber(row.model),
+            label = tostring(row.label),
+            state = isElement(activeVehicles[tonumber(row.id)]) and "FORA" or "GUARDADO"
+        }
+    end
+    triggerClientEvent(player, "mekaGarage:ownedList", resourceRoot, owned)
+end)
+
+addEvent("mekaGarage:requestRetrieve", true)
+addEventHandler("mekaGarage:requestRetrieve", resourceRoot, function(rawId)
+    local player = client
+    if not isElement(player) or not isPlayerReady(player) then return end
+    local id = tonumber(rawId)
+    if not id or id % 1 ~= 0 then return end
+    local accountName = getAccountKey(player)
+    local rows = dbPoll(dbQuery(connection,
+        "SELECT id, model, label FROM owned_vehicles WHERE id = ? AND account = ?",
+        id, accountName), -1)
+    if not rows or not rows[1] then
+        notify(player, "Veiculo nao encontrado na sua garagem.")
+        return
+    end
+    if isElement(activeVehicles[id]) then
+        notify(player, "Esse veiculo ja esta fora da garagem.")
+        return
+    end
+    local x, y, z = getElementPosition(player)
+    local _, _, rz = getElementRotation(player)
+    local distance = MEKA_GARAGE.spawnDistance
+    local vehicle = createVehicle(tonumber(rows[1].model),
+        x + math.cos(math.rad(rz)) * distance,
+        y + math.sin(math.rad(rz)) * distance, z + 0.5, 0, 0, rz)
+    if not vehicle then
+        notify(player, "Falha ao criar o veiculo. Avise a administracao.")
+        return
+    end
+    setElementDimension(vehicle, getElementDimension(player))
+    setElementInterior(vehicle, getElementInterior(player))
+    setElementData(vehicle, "mekaGarage:owner", accountName, false)
+    setElementData(vehicle, "mekaGarage:id", id, false)
+    activeVehicles[id] = vehicle
+    addEventHandler("onElementDestroy", vehicle, function()
+        if activeVehicles[id] == source then activeVehicles[id] = nil end
+    end)
+    setVehiclePlateText(vehicle, "MEKA " .. tostring(id))
+    warpPedIntoVehicle(player, vehicle)
+    notify(player, rows[1].label .. " retirado da garagem.")
+    triggerClientEvent(player, "mekaGarage:garageActionResult", resourceRoot, "Veiculo retirado com sucesso.")
+end)
+
+addEvent("mekaGarage:requestStore", true)
+addEventHandler("mekaGarage:requestStore", resourceRoot, function(rawId)
+    local player = client
+    if not isElement(player) or not getAccountKey(player) or not isPedInVehicle(player) then
+        if isElement(player) then notify(player, "Entre no seu veiculo como motorista para guarda-lo.") end
+        return
+    end
+    local id = tonumber(rawId)
+    local vehicle = getPedOccupiedVehicle(player)
+    if not id or id % 1 ~= 0 or not isElement(vehicle) then return end
+    if getVehicleOccupant(vehicle, 0) ~= player then
+        notify(player, "Somente o motorista pode guardar o veiculo.")
+        return
+    end
+    if getElementData(vehicle, "mekaGarage:testDrive") then
+        notify(player, "Veiculo de test-drive nao pode ser guardado.")
+        return
+    end
+    local owner = getElementData(vehicle, "mekaGarage:owner")
+    local vehicleId = tonumber(getElementData(vehicle, "mekaGarage:id"))
+    if owner ~= getAccountKey(player) or vehicleId ~= id or activeVehicles[id] ~= vehicle then
+        notify(player, "O veiculo selecionado nao e o seu veiculo atual.")
+        return
+    end
+    removePedFromVehicle(player)
+    destroyElement(vehicle)
+    notify(player, "Veiculo ID " .. id .. " guardado.")
+    triggerClientEvent(player, "mekaGarage:garageActionResult", resourceRoot, "Veiculo guardado com sucesso.")
+end)
+
 addCommandHandler("catalogo", function(player)
     if not isAtDealer(player) then return end
     if not getAccountKey(player) then
