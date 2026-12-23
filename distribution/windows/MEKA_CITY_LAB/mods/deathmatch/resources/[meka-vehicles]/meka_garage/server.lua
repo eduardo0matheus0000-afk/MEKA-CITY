@@ -1,4 +1,5 @@
 local connection
+local activeVehicles = {}
 
 local function notify(player, message, r, g, b)
     outputChatBox("#D71920[MEKA] #FFFFFF" .. tostring(message), player, r or 255, g or 255, b or 255, true)
@@ -26,6 +27,10 @@ end
 
 local function isPlayerReady(player)
     if not isElement(player) then return false end
+    if not connection then
+        notify(player, "A garagem esta indisponivel no momento.")
+        return false
+    end
     if not getAccountKey(player) then
         notify(player, "Faca login em uma conta antes de usar a garagem.")
         return false
@@ -126,6 +131,10 @@ addCommandHandler("retirarcarro", function(player, _, rawId)
         notify(player, "Veiculo nao encontrado na sua garagem.")
         return
     end
+    if isElement(activeVehicles[id]) then
+        notify(player, "Esse veiculo ja esta fora da garagem.")
+        return
+    end
     local x, y, z = getElementPosition(player)
     local _, _, rz = getElementRotation(player)
     local distance = MEKA_GARAGE.spawnDistance
@@ -139,6 +148,10 @@ addCommandHandler("retirarcarro", function(player, _, rawId)
     setElementInterior(vehicle, getElementInterior(player))
     setElementData(vehicle, "mekaGarage:owner", getAccountKey(player), false)
     setElementData(vehicle, "mekaGarage:id", id, false)
+    activeVehicles[id] = vehicle
+    addEventHandler("onElementDestroy", vehicle, function()
+        if activeVehicles[id] == source then activeVehicles[id] = nil end
+    end)
     setVehiclePlateText(vehicle, "MEKA " .. tostring(id))
     warpPedIntoVehicle(player, vehicle)
     notify(player, rows[1].label .. " retirado da garagem.")
@@ -156,7 +169,7 @@ addCommandHandler("guardarcarro", function(player)
     end
     local owner = getElementData(vehicle, "mekaGarage:owner")
     local vehicleId = tonumber(getElementData(vehicle, "mekaGarage:id"))
-    if owner ~= getAccountKey(player) or not vehicleId then
+    if not getAccountKey(player) or owner ~= getAccountKey(player) or not vehicleId then
         notify(player, "Esse veiculo nao pertence a sua garagem.")
         return
     end
@@ -177,6 +190,10 @@ addCommandHandler("vendercarro", function(player, _, rawId)
         id, getAccountKey(player)), -1)
     if not rows or not rows[1] then
         notify(player, "Veiculo nao encontrado na sua garagem.")
+        return
+    end
+    if isElement(activeVehicles[id]) then
+        notify(player, "Guarde o veiculo antes de vende-lo.")
         return
     end
     local refund = math.floor(tonumber(rows[1].price) * 0.5)
