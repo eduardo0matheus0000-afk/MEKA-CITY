@@ -51,10 +51,10 @@ Conferência feita nos diretórios e nos arquivos `meta.xml` de cada resource:
 | `WetRoads` | `[shader]/WetRoads/` | Presente | Encontrado |
 | `SnowFlakes` | `[shader]/SnowFlakes/` | Presente | Encontrado |
 | `SnowGround` | `[shader]/SnowGround/` | Presente | Encontrado |
-| `Weapon_Attach` | `[deps]/weapon_attach/` | Presente no diretório em minúsculas | **Divergência de nome/capitalização**: o include pede `Weapon_Attach`, a pasta é `weapon_attach` |
+| `weapon_attach` | `[deps]/weapon_attach/` | Presente | Corrigido: o include em `vrp/meta.xml` agora usa o nome exato da pasta |
 | `superman` | `[deps]/superman/` | Presente | Encontrado |
 
-**Resumo:** 16 dependências têm diretório e `meta.xml` encontrados com nome compatível; 1 está ausente (`reload`) e 1 tem divergência de capitalização (`Weapon_Attach` versus `weapon_attach`). Esta é uma verificação de presença, não um teste de inicialização ou compatibilidade.
+**Resumo atualizado:** 17 dependências têm diretório e `meta.xml` encontrados com nome compatível; `reload` não foi localizado. O include `Weapon_Attach` foi corrigido para `weapon_attach` em `vrp/meta.xml`. A mesma ausência de `reload` também foi confirmada na árvore pública do repositório upstream `eXo-OpenSource/mta-gamemode`; portanto, não vamos inventar um resource substituto. É necessário descobrir se esse include antigo pode ser removido com segurança ou se há uma dependência externa documentada. Esta é uma verificação de presença, não um teste de inicialização ou compatibilidade.
 
 A pasta `[deps]` também contém outros resources auxiliares (por exemplo, `admin_exo`, `camera_tool`, `realdriveby_exo`, `shader_tex_names` e `stage`). Eles devem ser avaliados conforme o uso pela base, mesmo quando não aparecem como include direto.
 
