@@ -29,6 +29,35 @@ O `vrp/meta.xml` solicita estes resources:
 
 A presença de um nome no `<include>` significa que o resource precisa existir e estar disponível para iniciar junto do resource dependente. A lista não prova, sozinha, que todos esses resources estejam completos ou compatíveis; cada um ainda precisa ter seu próprio `meta.xml` e arquivos.
 
+## Resultado da conferência física no GitHub
+
+Conferência feita nos diretórios e nos arquivos `meta.xml` de cada resource:
+
+| Nome exigido pelo `vrp` | Caminho encontrado | `meta.xml` | Situação |
+|---|---|---|---|
+| `exo_maps` | `[maps]/exo_maps/` | Presente | Encontrado; o campo interno `info name` diz `miami_map`, mas o nome do resource é o da pasta (`exo_maps`) |
+| `bone_attach` | `[deps]/bone_attach/` | Presente | Encontrado |
+| `reload` | Não localizado nas categorias inspecionadas | Ausente | **Bloqueador: localizar a dependência original ou confirmar se a referência pode ser removida** |
+| `helicopterrope` | `[deps]/helicopterrope/` | Presente | Encontrado |
+| `heligrab` | `[deps]/heligrab/` | Presente | Encontrado |
+| `Bloom` | `[shader]/Bloom/` | Presente | Encontrado |
+| `Contrast` | `[shader]/Contrast/` | Presente | Encontrado |
+| `Detail` | `[shader]/Detail/` | Presente | Encontrado |
+| `RoadShine` | `[shader]/RoadShine/` | Presente | Encontrado |
+| `SkyBox` | `[shader]/SkyBox/` | Presente | Encontrado |
+| `DoF` | `[shader]/DoF/` | Presente | Encontrado |
+| `VehicleReflections` | `[shader]/VehicleReflections/` | Presente | Encontrado |
+| `Water` | `[shader]/Water/` | Presente | Encontrado |
+| `WetRoads` | `[shader]/WetRoads/` | Presente | Encontrado |
+| `SnowFlakes` | `[shader]/SnowFlakes/` | Presente | Encontrado |
+| `SnowGround` | `[shader]/SnowGround/` | Presente | Encontrado |
+| `Weapon_Attach` | `[deps]/weapon_attach/` | Presente no diretório em minúsculas | **Divergência de nome/capitalização**: o include pede `Weapon_Attach`, a pasta é `weapon_attach` |
+| `superman` | `[deps]/superman/` | Presente | Encontrado |
+
+**Resumo:** 16 dependências têm diretório e `meta.xml` encontrados com nome compatível; 1 está ausente (`reload`) e 1 tem divergência de capitalização (`Weapon_Attach` versus `weapon_attach`). Esta é uma verificação de presença, não um teste de inicialização ou compatibilidade.
+
+A pasta `[deps]` também contém outros resources auxiliares (por exemplo, `admin_exo`, `camera_tool`, `realdriveby_exo`, `shader_tex_names` e `stage`). Eles devem ser avaliados conforme o uso pela base, mesmo quando não aparecem como include direto.
+
 ## Onde os diretórios atuais do repositório devem ficar
 
 | Origem no repositório | Destino dentro de `mods/deathmatch/resources/` |
