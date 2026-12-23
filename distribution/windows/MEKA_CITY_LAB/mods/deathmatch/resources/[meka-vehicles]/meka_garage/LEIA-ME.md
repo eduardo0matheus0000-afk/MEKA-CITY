@@ -16,6 +16,9 @@ Nao instalar no servidor principal antes dos testes.
 3. Execute `/meka_setloja` uma vez. O ponto fica salvo no SQLite e reaparece após reiniciar o resource.
 4. Os jogadores usam o marcador vermelho para abrir o catálogo e iniciar o test-drive.
 
+## Interface
+Ao entrar no marcador da concessionaria, a janela MEKA abre automaticamente. Selecione um veiculo e use COMPRAR ou TEST-DRIVE. O cursor aparece enquanto a janela estiver aberta.
+
 ## Comandos
 - `/meka_setloja` — define a posição atual como concessionária (somente Admin).
 - `/testdrive ID` — test-drive de 60 segundos dentro da concessionária.
@@ -27,7 +30,7 @@ Nao instalar no servidor principal antes dos testes.
 - /vendercarro ID — vende por 50% do preco cadastrado.
 
 ## Importante
-- O catalogo usa modelos originais do GTA:SA apenas como veiculos provisórios de teste. Ainda nao sao os carros brasileiros personalizados da MEKA CITY.
+- A interface visual usa a GUI nativa do MTA (nao precisa baixar bibliotecas extras). O catalogo usa modelos originais do GTA:SA apenas como veiculos provisórios de teste. Ainda nao sao os carros brasileiros personalizados da MEKA CITY.
 - O ponto de compra/retirada ainda nao tem coordenadas fixas; este MVP permite comprar e retirar em qualquer local do laboratorio. Isso precisa ser restringido a concessionaria antes da abertura publica.
 - Persistencia por nome de conta MTA; jogador precisa estar autenticado.
 - O banco e criado automaticamente na pasta do resource.
