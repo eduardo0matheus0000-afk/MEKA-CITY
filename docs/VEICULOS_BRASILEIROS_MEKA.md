@@ -1,0 +1,65 @@
+# Frota brasileira MEKA CITY — seleção e integração
+
+## Objetivo
+Substituir gradualmente os cinco veículos originais provisórios do catálogo da concessionária por veículos brasileiros convertidos corretamente para MTA:SA 1.6. A seleção prioriza identidade visual urbana brasileira, qualidade do modelo, estabilidade, autoria identificável e permissão de uso/redistribuição.
+
+## Estado atual
+- O catálogo de `meka_garage` ainda usa modelos originais do GTA:SA: Primo, Sentinel, Buffalo, Sultan e Banshee.
+- Nenhum DFF/TXD/COL de veículo brasileiro foi importado ou validado neste commit.
+- As páginas listadas abaixo são referências para triagem; não são autorização de redistribuição.
+- Não integrar ZIP protegido por senha, arquivo executável, instalador, resource compilado sem fonte ou mod com autoria/licença não verificável.
+
+## Candidatos encontrados
+| Veículo | Fonte | Informação disponível | Decisão |
+|---|---|---|---|
+| Saveiro GL | [MTA Brasil — Saveiro GL](https://www.mtabrasil.com.br/2017/03/mod-carro-saveiro-gl.html) | Publicação informa 1,56 MB e diz que o autor original consta nas configurações do mod. | Aguardar inspeção do ZIP, identificação do autor e permissão. |
+| Saveiro Cross | [MTA Brasil — Saveiro Cross Fixa](https://www.mtabrasil.com.br/2018/06/mta-sa-saveiro-cross-fixa.html) | Publicação atribui edição a +Homer; indica substituição do ID 543. | Aguardar confirmação do autor original, licença e teste de ID. |
+| Saveiro G7 | [MTA Brasil — Saveiro G7](https://www.mtabrasil.com.br/2018/08/saveiro-g7.html) | Página lista download externo e postagem por [M]ister; autoria original não está clara no resumo. | Não integrar até esclarecer direitos. |
+| Gol G4 | [MTA Brasil — Gol G4](https://www.mtabrasil.com.br/2019/02/veiculo-gol-g4.html) | Publicação indica autor desconhecido. | Rejeitado por enquanto: autoria não identificada. |
+| Gol G5 | [MTA Brasil — Gol G5](https://www.mtabrasil.com.br/2019/02/veiculo-gol-g5.html) | Publicação indica autor desconhecido. | Rejeitado por enquanto: autoria não identificada. |
+| Gol G5 com som | [MTA Brasil — Gol G5 com som](https://www.mtabrasil.com.br/2020/05/mtasa-gol-g5-com-som.html) | Publicação indica autor desconhecido e substituição do ID 410. | Rejeitado por enquanto: autoria não identificada. |
+
+## Regras para aprovar um veículo
+1. Obter os arquivos originais e ler o README/créditos incluídos.
+2. Confirmar o autor do modelo e do trabalho de conversão para MTA.
+3. Confirmar autorização de uso no servidor e redistribuição aos jogadores; se não houver licença explícita, pedir autorização ao titular.
+4. Inspecionar o ZIP: somente arquivos necessários (DFF, TXD, COL, handling/documentação e scripts Lua legíveis). Não executar EXE, BAT, PowerShell, DLL ou instalador desconhecido.
+5. Conferir se o modelo substitui um ID original ou usa ID customizado. Não reutilizar o mesmo ID para dois veículos.
+6. Testar em MTA 1.6: carregamento, textura, colisão, rodas, handling, luzes, desempenho e sincronização com cliente.
+7. Guardar créditos, origem, licença e hash dos arquivos no manifesto.
+8. Só depois criar resource instalável e atualizar o catálogo da concessionária.
+
+## Prévia visual na concessionária
+- A prévia vetorial atual é apenas ilustrativa; não representa o modelo real.
+- Quando um veículo for aprovado, capturar uma imagem de referência do modelo dentro do GTA/MTA e armazená-la no resource com autorização.
+- O painel DX poderá exibir a miniatura por veículo usando um arquivo PNG/JPG incluído no resource.
+- Não usar imagens de terceiros como se fossem capturas do modelo instalado.
+
+## Estrutura planejada para cada veículo aprovado
+```
+[meka-vehicles]/
+  meka_brazilian_fleet/
+    meta.xml
+    client.lua
+    server.lua
+    assets/
+      vehicles/
+        <nome_do_veiculo>.dff
+        <nome_do_veiculo>.txd
+        <nome_do_veiculo>.col
+      previews/
+        <nome_do_veiculo>.png
+    CREDITS.md
+    LICENSES.md
+```
+
+A estrutura acima é um padrão futuro, não indica que os arquivos de veículos já foram obtidos.
+
+## Dependências técnicas
+- Para modelos adicionados em IDs novos, avaliar Newmodels v6 Red e sua documentação antes de instalar.
+- Para substituição de modelos originais, avaliar Modloader Reborn em laboratório isolado.
+- Nunca conceder ACL Admin a um resource de terceiros. Revisar cada pedido de ACL individualmente.
+- Manter o catálogo da concessionária separado do sistema de carregamento de modelos: preço/nome/ID comercial não devem ser confundidos com o ID técnico do modelo GTA/MTA.
+
+## Próxima validação necessária
+O primeiro candidato a inspecionar é a Saveiro GL, pois a página ao menos informa onde identificar o autor original. Sem os arquivos e a confirmação de direitos, ela permanece apenas candidata e não deve ser anunciada como integrada.
