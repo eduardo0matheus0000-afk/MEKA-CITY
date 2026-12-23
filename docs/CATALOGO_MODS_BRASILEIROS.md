@@ -63,8 +63,23 @@ Repositório: [Fernando-A-Rocha/mta-add-models](https://github.com/Fernando-A-Ro
 - README identifica o projeto como **Newmodels v6 Red**, que adiciona skins, veículos e objetos por alocação client-side de modelos.
 - Licença declarada: **GPL-3.0**. Distribuição/modificação deve respeitar os termos da GPL e manter avisos/código-fonte aplicáveis.
 - A árvore do repositório contém documentação, migração, exemplos de veículos e objetos e um resource `newmodels_red`.
-- A documentação exige **MTA 1.6 Nightly (recomenda a versão mais recente)**, cliente atualizado e conhecimento básico de Lua/modelos. O servidor MEKA local foi confirmado anteriormente como MTA 1.6, mas ainda não foi confirmado como Nightly. Portanto, **não instalar na instância atual** até confirmar a build e testar numa cópia isolada.
+- O `meta.xml` da tag v6.0.1 declara `min_mta_version` `1.6.0-9.22649.0` para cliente e servidor. O log do servidor MEKA mostrou `1.6.0-9.24109.0` como `minclientversion`, mas isso ainda não confirma a versão exata do servidor nem substitui o teste isolado. O script de preparação do laboratório foi criado, porém ainda não foi executado no PC.
 - O sistema faz os clientes baixarem os arquivos de modelos ao entrar; considerar tamanho total do pack e impacto no tempo de conexão.
 - A migração de versões antigas pode exigir mudanças em scripts que usam element data; não misturar versões nem migrar diretamente o `vrp`.
 
 **Resultado:** recurso promissor para suportar futuros veículos/skins exclusivos, mas não é um pack de carros pronto. Fica aprovado apenas para avaliação em laboratório depois de confirmar a versão Nightly e revisar a documentação completa. Nenhum arquivo foi instalado no servidor MEKA.
+
+
+## Segunda triagem de mapas brasileiros — 22/12/2026
+
+Os itens abaixo foram encontrados em publicações da comunidade MTA Brasil. São **candidatos para inspeção**, não downloads aprovados:
+
+| Candidato | Informações da publicação | Decisão inicial |
+|---|---|---|
+| [Favela pra Roleplay — MTA Brasil](https://www.mtabrasil.com.br/2022/02/favela-pra-roleplay.html) | Publicação de 27/02/2022 descreve favelinha detalhada, base privada e spawns de skins/veículo; IDs citados: skins 140/141 e veículo 560 (Sultan). | Melhor candidato para inspeção visual inicial; precisa obter arquivos, conferir autoria/licença, coordenadas, colisões e scripts. |
+| [Favela da MLC — TM STORE](https://www.mtabrasil.com.br/2021/04/favela-da-mlc-tm-store.html) | Autor indicado: leTomyYyx; mapa para favela/base, com contato da comunidade. | Candidato de mapa; confirmar autorização e compatibilidade antes de baixar/integrar. |
+| [Favela grande — JeFF Mapper](https://www.mtabrasil.com.br/2020/08/mta-favela-by-jeff-mapper.html) | Autor identificado como JeFF Mapper; descrito como mapa grande. | Candidato secundário; conferir escala e posição no mapa de San Andreas para evitar sobreposição. |
+| [Favela completa com skins, veículos e scripts](https://www.mtabrasil.com.br/2021/05/favela-completa-212-kb-skins-veiculos.html) | A publicação lista 3 skins, 2 carros, scripts BaseNew/PortaoNew e proteção ACL; avisa que cilindros ficam invisíveis e que senha está em vídeo. | Não aprovar pacote inteiro. Se houver interesse, separar apenas o mapa depois de inspecionar; scripts e modelos ficam bloqueados até auditoria. |
+| [Favela CJ super leve](https://www.mtabrasil.com.br/2023/02/favela-cj-super-leve.html) | Publicação de 16/02/2023 descreve mapa low-poly na Grove, spawn, portão e ACL FXR. | Candidato leve para teste, mas ACL/script precisa ser revisado e autorização confirmada. |
+
+**Prioridade de pesquisa:** inspecionar primeiro o mapa de Favela pra Roleplay e a Favela da MLC, mantendo cada mapa em dimensão/área de teste. Não combinar vários mapas antes de conferir coordenadas e colisões. A página de publicação não comprova licença de redistribuição; manter créditos e pedir autorização ao autor quando necessário.
