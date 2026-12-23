@@ -1,15 +1,14 @@
 -- ****************************************************************************
 -- *
 -- *  PROJECT:     vRoleplay
--- *  FILE:        client/classes/Jobs/Job.lua
--- *  PURPOSE:     Abstract job class
+-- *  FILE:        Abstract job class
 -- *
 -- ****************************************************************************
 Job = inherit(Singleton)
 
 function Job:constructor(skin, posX, posY, posZ, rotZ, blipPath, blipColor, headerImage, name, description, lexiconPage, tutorial)
-	-- Create the customblip
-	self.m_Blip = Blip:new(blipPath, posX, posY,500)
+	-- Create the custom blip
+	self.m_Blip = Blip:new(blipPath, posX, posY, 500)
 	self.m_Blip:setDisplayText(name, BLIP_CATEGORY.Job)
 	self.m_Blip:setOptionalColor(blipColor)
 	self.m_Name = name
@@ -18,17 +17,19 @@ function Job:constructor(skin, posX, posY, posZ, rotZ, blipPath, blipColor, head
 	self.m_Tutorial = tutorial
 	self.m_LexiconPage = lexiconPage
 	self.m_Level = 0
-	-- Create a job marker
+
+	-- Create the job NPC
 	self.m_Ped = createPed(skin, posX, posY, posZ, rotZ)
 	setElementData(self.m_Ped, "clickable", true)
 	self.m_Ped:setData("Job", self)
 	self.m_Ped:setData("NPC:Immortal", true)
 	self.m_Ped:setFrozen(true)
-	SpeakBubble3D:new(self.m_Ped, _("Job: %s", self.m_Name), _"Für einen Job klicke mich an!")
+	SpeakBubble3D:new(self.m_Ped, _("Emprego: %s", self.m_Name), _"Clique para conhecer esta profissão!")
 end
 
 function Job:onPedClick()
 	local jobGUI = JobGUI:getSingleton()
+	jobGUI:setJobName(self.m_Name)
 	jobGUI:setDescription(self.m_Description)
 	jobGUI:setHeaderImage(self.m_HeaderImage)
 	jobGUI:setAcceptCallback(bind(Job.acceptHandler, self))
