@@ -1,0 +1,193 @@
+local connection
+
+local function notify(player, message, r, g, b)
+    outputChatBox("#D71920[MEKA] #FFFFFF" .. tostring(message), player, r or 255, g or 255, b or 255, true)
+end
+
+local function getAccountKey(player)
+    local account = getPlayerAccount(player)
+    if not account or isGuestAccount(account) then return false end
+    return getAccountName(account)
+end
+
+local function getCatalogItem(id)
+    for _, item in ipairs(MEKA_GARAGE.catalog) do
+        if item.id == id then return item end
+    end
+    return false
+end
+
+local function getOwnedRows(accountName)
+    local result = dbPoll(dbQuery(connection,
+        "SELECT id, model, label, price FROM owned_vehicles WHERE account = ? ORDER BY id ASC",
+        accountName), -1)
+    return result or {}
+end
+
+local function isPlayerReady(player)
+    if not isElement(player) then return false end
+    if not getAccountKey(player) then
+        notify(player, "Faca login em uma conta antes de usar a garagem.")
+        return false
+    end
+    if isPedInVehicle(player) then
+        notify(player, "Saia do veiculo primeiro.")
+        return false
+    end
+    return true
+end
+
+addEventHandler("onResourceStart", resourceRoot, function()
+    connection = dbConnect("sqlite", "meka_garage.db")
+    if not connection then
+        outputDebugString("[MEKA Garage] Falha ao abrir banco SQLite.", 1)
+        return
+    end
+    dbExec(connection, [[
+        CREATE TABLE IF NOT EXISTS owned_vehicles (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            account TEXT NOT NULL,
+            model INTEGER NOT NULL,
+            label TEXT NOT NULL,
+            price INTEGER NOT NULL,
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP
+        )
+    ]])
+    outputDebugString("[MEKA Garage] Banco SQLite pronto.")
+end)
+
+addCommandHandler("catalogo", function(player)
+    if not getAccountKey(player) then
+        notify(player, "Entre na sua conta para consultar a concessionaria.")
+        return
+    end
+    notify(player, "CATALOGO — use /comprarcarro ID")
+    for _, item in ipairs(MEKA_GARAGE.catalog) do
+        outputChatBox("#F5C542[" .. item.id .. "] #FFFFFF" .. item.name ..
+            " — " .. MEKA_GARAGE.currency .. " " .. item.price, player, 255, 255, 255, true)
+    end
+end)
+
+addCommandHandler("comprarcarro", function(player, _, rawId)
+    if not isPlayerReady(player) then return end
+    local id = tonumber(rawId)
+    if not id or id % 1 ~= 0 then
+        notify(player, "Use: /comprarcarro ID")
+        return
+    end
+    local item = getCatalogItem(id)
+    if not item then
+        notify(player, "Esse modelo nao existe no catalogo.")
+        return
+    end
+    if getPlayerMoney(player) < item.price then
+        notify(player, "Dinheiro insuficiente.")
+        return
+    end
+    local accountName = getAccountKey(player)
+    if not dbExec(connection,
+        "INSERT INTO owned_vehicles (account, model, label, price) VALUES (?, ?, ?, ?)",
+        accountName, item.model, item.name, item.price) then
+        notify(player, "Nao foi possivel registrar a compra. Tente novamente.")
+        return
+    end
+    takePlayerMoney(player, item.price)
+    local rows = dbPoll(dbQuery(connection, "SELECT last_insert_rowid() AS id"), -1)
+    local vehicleId = rows and rows[1] and tonumber(rows[1].id) or 0
+    notify(player, "Compra registrada: " .. item.name .. " (ID da garagem: " .. vehicleId .. ").")
+    notify(player, "Use /garagem para retirar seu veiculo.")
+end)
+
+addCommandHandler("garagem", function(player)
+    if not isPlayerReady(player) then return end
+    local rows = getOwnedRows(getAccountKey(player))
+    if #rows == 0 then
+        notify(player, "Sua garagem esta vazia. Use /catalogo para ver os veiculos.")
+        return
+    end
+    notify(player, "SEUS VEICULOS — use /retirarcarro ID")
+    for _, row in ipairs(rows) do
+        outputChatBox("#F5C542[ID " .. row.id .. "] #FFFFFF" .. row.label ..
+            " | modelo " .. row.model, player, 255, 255, 255, true)
+    end
+end)
+
+addCommandHandler("retirarcarro", function(player, _, rawId)
+    if not isPlayerReady(player) then return end
+    local id = tonumber(rawId)
+    if not id or id % 1 ~= 0 then
+        notify(player, "Use: /retirarcarro ID")
+        return
+    end
+    local rows = dbPoll(dbQuery(connection,
+        "SELECT id, model, label FROM owned_vehicles WHERE id = ? AND account = ?",
+        id, getAccountKey(player)), -1)
+    if not rows or not rows[1] then
+        notify(player, "Veiculo nao encontrado na sua garagem.")
+        return
+    end
+    local x, y, z = getElementPosition(player)
+    local _, _, rz = getElementRotation(player)
+    local distance = MEKA_GARAGE.spawnDistance
+    local vehicle = createVehicle(tonumber(rows[1].model), x + math.cos(math.rad(rz)) * distance,
+        y + math.sin(math.rad(rz)) * distance, z + 0.5, 0, 0, rz)
+    if not vehicle then
+        notify(player, "Falha ao criar o veiculo. Avise a administracao.")
+        return
+    end
+    setElementDimension(vehicle, getElementDimension(player))
+    setElementInterior(vehicle, getElementInterior(player))
+    setElementData(vehicle, "mekaGarage:owner", getAccountKey(player), false)
+    setElementData(vehicle, "mekaGarage:id", id, false)
+    setVehiclePlateText(vehicle, "MEKA " .. tostring(id))
+    warpPedIntoVehicle(player, vehicle)
+    notify(player, rows[1].label .. " retirado da garagem.")
+end)
+
+addCommandHandler("guardarcarro", function(player)
+    if not isPedInVehicle(player) then
+        notify(player, "Entre no seu veiculo como motorista para guarda-lo.")
+        return
+    end
+    local vehicle = getPedOccupiedVehicle(player)
+    if getVehicleOccupant(vehicle, 0) ~= player then
+        notify(player, "Somente o motorista pode guardar o veiculo.")
+        return
+    end
+    local owner = getElementData(vehicle, "mekaGarage:owner")
+    local vehicleId = tonumber(getElementData(vehicle, "mekaGarage:id"))
+    if owner ~= getAccountKey(player) or not vehicleId then
+        notify(player, "Esse veiculo nao pertence a sua garagem.")
+        return
+    end
+    removePedFromVehicle(player)
+    destroyElement(vehicle)
+    notify(player, "Veiculo ID " .. vehicleId .. " guardado.")
+end)
+
+addCommandHandler("vendercarro", function(player, _, rawId)
+    if not isPlayerReady(player) then return end
+    local id = tonumber(rawId)
+    if not id or id % 1 ~= 0 then
+        notify(player, "Use: /vendercarro ID")
+        return
+    end
+    local rows = dbPoll(dbQuery(connection,
+        "SELECT id, label, price FROM owned_vehicles WHERE id = ? AND account = ?",
+        id, getAccountKey(player)), -1)
+    if not rows or not rows[1] then
+        notify(player, "Veiculo nao encontrado na sua garagem.")
+        return
+    end
+    local refund = math.floor(tonumber(rows[1].price) * 0.5)
+    dbExec(connection, "DELETE FROM owned_vehicles WHERE id = ? AND account = ?", id, getAccountKey(player))
+    givePlayerMoney(player, refund)
+    notify(player, rows[1].label .. " vendido por " .. MEKA_GARAGE.currency .. " " .. refund .. ".")
+end)
+
+addEventHandler("onResourceStop", resourceRoot, function()
+    if connection then
+        destroyElement(connection)
+        connection = nil
+    end
+end)
