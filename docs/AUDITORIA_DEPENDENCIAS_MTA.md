@@ -54,7 +54,7 @@ Conferência feita nos diretórios e nos arquivos `meta.xml` de cada resource:
 | `weapon_attach` | `[deps]/weapon_attach/` | Presente | Corrigido: o include em `vrp/meta.xml` agora usa o nome exato da pasta |
 | `superman` | `[deps]/superman/` | Presente | Encontrado |
 
-**Resumo atualizado:** 17 dependências têm diretório e `meta.xml` encontrados com nome compatível; `reload` não foi localizado. O include `Weapon_Attach` foi corrigido para `weapon_attach` em `vrp/meta.xml`. A mesma ausência de `reload` também foi confirmada na árvore pública do repositório upstream `eXo-OpenSource/mta-gamemode`; portanto, não vamos inventar um resource substituto. É necessário descobrir se esse include antigo pode ser removido com segurança ou se há uma dependência externa documentada. Esta é uma verificação de presença, não um teste de inicialização ou compatibilidade.
+**Resumo atualizado:** 17 dependências têm diretório e `meta.xml` encontrados com nome compatível; `reload` não foi localizado. O include `Weapon_Attach` foi corrigido para `weapon_attach` em `vrp/meta.xml`. A árvore completa do repositório atual (4.446 entradas, sem truncamento) não contém pasta nem arquivo chamado `reload`; a árvore upstream também não contém `[deps]/reload`. Dentro de `vrp/meta.xml`, a palavra `reload` aparece somente na linha do próprio `<include resource="reload"/>`, sem outras declarações no manifesto. Ainda assim, não removi o include automaticamente: antes é preciso conferir o código Lua para descartar chamadas dinâmicas a esse resource e então testar a inicialização. Não vamos inventar um resource substituto. Esta é uma verificação de presença, não um teste de inicialização ou compatibilidade.
 
 A pasta `[deps]` também contém outros resources auxiliares (por exemplo, `admin_exo`, `camera_tool`, `realdriveby_exo`, `shader_tex_names` e `stage`). Eles devem ser avaliados conforme o uso pela base, mesmo quando não aparecem como include direto.
 
@@ -80,8 +80,8 @@ Antes da primeira inicialização integrada:
 1. identificar a configuração efetiva de conexão MySQL/MariaDB;
 2. preparar banco vazio de teste e importar o schema/migrações conforme documentação da base;
 3. verificar a versão de MTA exigida pelo `meta.xml`;
-4. confirmar que todos os 18 resources incluídos estão presentes e iniciam;
-5. iniciar `vrp` somente depois das dependências;
+4. resolver a referência antiga `reload` e confirmar que os 18 includes estão corretos;
+5. iniciar `vrp` somente depois das dependências e do banco de teste;
 6. registrar erros do console e corrigir um por vez.
 
 ## Próxima tarefa técnica
