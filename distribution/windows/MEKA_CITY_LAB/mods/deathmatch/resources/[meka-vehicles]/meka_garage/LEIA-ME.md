@@ -10,7 +10,15 @@ Resource independente para o laboratorio MEKA CITY. Usa SQLite local (meka_garag
 
 Nao instalar no servidor principal antes dos testes.
 
+## Configurar o ponto físico da concessionária
+1. Entre no servidor com uma conta que esteja no grupo ACL `Admin`.
+2. Vá até o local escolhido no mapa, no chão e na dimensão/interior corretos.
+3. Execute `/meka_setloja` uma vez. O ponto fica salvo no SQLite e reaparece após reiniciar o resource.
+4. Os jogadores usam o marcador vermelho para abrir o catálogo e iniciar o test-drive.
+
 ## Comandos
+- `/meka_setloja` — define a posição atual como concessionária (somente Admin).
+- `/testdrive ID` — test-drive de 60 segundos dentro da concessionária.
 - /catalogo — lista veiculos e precos.
 - /comprarcarro ID — compra e registra o veiculo na conta logada.
 - /garagem — lista veiculos pertencentes a conta.
