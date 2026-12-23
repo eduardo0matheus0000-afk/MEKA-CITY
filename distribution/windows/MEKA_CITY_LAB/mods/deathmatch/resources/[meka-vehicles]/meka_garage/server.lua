@@ -121,6 +121,7 @@ addCommandHandler("meka_setloja", function(player)
     dealerMarker = createMarker(x, y, z - 1, "cylinder", 2.0, 215, 25, 32, 150)
     setElementInterior(dealerMarker, interior)
     setElementDimension(dealerMarker, dimension)
+    dealerInside[player] = true
     addEventHandler("onMarkerHit", dealerMarker, function(hitElement, matchingDimension)
         if matchingDimension and getElementType(hitElement) == "player" then
             dealerInside[hitElement] = true
