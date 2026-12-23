@@ -1,5 +1,8 @@
 local connection
 local activeVehicles = {}
+local testVehicles = {}
+local dealerMarker
+local dealerInside = {}
 
 local function notify(player, message, r, g, b)
     outputChatBox("#D71920[MEKA] #FFFFFF" .. tostring(message), player, r or 255, g or 255, b or 255, true)
@@ -49,6 +52,12 @@ addEventHandler("onResourceStart", resourceRoot, function()
         return
     end
     dbExec(connection, [[
+        CREATE TABLE IF NOT EXISTS garage_settings (
+            setting TEXT PRIMARY KEY,
+            value TEXT NOT NULL
+        )
+    ]])
+    dbExec(connection, [[
         CREATE TABLE IF NOT EXISTS owned_vehicles (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             account TEXT NOT NULL,
@@ -58,10 +67,74 @@ addEventHandler("onResourceStart", resourceRoot, function()
             created_at TEXT DEFAULT CURRENT_TIMESTAMP
         )
     ]])
+    local settings = dbPoll(dbQuery(connection, "SELECT value FROM garage_settings WHERE setting = ?", "dealer_position"), -1)
+    if settings and settings[1] and settings[1].value then
+        local x, y, z, interior, dimension = settings[1].value:match("^([^,]+),([^,]+),([^,]+),([^,]+),([^,]+)$")
+        x, y, z, interior, dimension = tonumber(x), tonumber(y), tonumber(z), tonumber(interior), tonumber(dimension)
+        if x and y and z and interior and dimension then
+            dealerMarker = createMarker(x, y, z - 1, "cylinder", 2.0, 215, 25, 32, 150)
+            setElementInterior(dealerMarker, interior)
+            setElementDimension(dealerMarker, dimension)
+            addEventHandler("onMarkerHit", dealerMarker, function(hitElement, matchingDimension)
+                if matchingDimension and getElementType(hitElement) == "player" then
+                    dealerInside[hitElement] = true
+                    notify(hitElement, "Concessionaria MEKA: /catalogo | /testdrive ID | /comprarcarro ID")
+                end
+            end)
+            addEventHandler("onMarkerLeave", dealerMarker, function(leaveElement)
+                if getElementType(leaveElement) == "player" then dealerInside[leaveElement] = nil end
+            end)
+            outputDebugString("[MEKA Garage] Concessionaria carregada.")
+        end
+    else
+        outputDebugString("[MEKA Garage] Local da concessionaria ainda nao definido. Admin: /meka_setloja")
+    end
     outputDebugString("[MEKA Garage] Banco SQLite pronto.")
 end)
 
+local function isAdmin(player)
+    local accountName = getAccountKey(player)
+    local group = aclGetGroup("Admin")
+    return accountName and group and isObjectInACLGroup("user." .. accountName, group)
+end
+
+local function isAtDealer(player)
+    if dealerInside[player] then return true end
+    notify(player, "Voce precisa estar dentro da concessionaria MEKA.")
+    return false
+end
+
+addCommandHandler("meka_setloja", function(player)
+    if not isAdmin(player) then
+        notify(player, "Comando exclusivo da administracao.")
+        return
+    end
+    if not connection then
+        notify(player, "Banco da garagem indisponivel.")
+        return
+    end
+    local x, y, z = getElementPosition(player)
+    local interior, dimension = getElementInterior(player), getElementDimension(player)
+    local value = table.concat({x, y, z, interior, dimension}, ",")
+    dbExec(connection, "INSERT OR REPLACE INTO garage_settings (setting, value) VALUES (?, ?)", "dealer_position", value)
+    if isElement(dealerMarker) then destroyElement(dealerMarker) end
+    dealerMarker = createMarker(x, y, z - 1, "cylinder", 2.0, 215, 25, 32, 150)
+    setElementInterior(dealerMarker, interior)
+    setElementDimension(dealerMarker, dimension)
+    addEventHandler("onMarkerHit", dealerMarker, function(hitElement, matchingDimension)
+        if matchingDimension and getElementType(hitElement) == "player" then
+            dealerInside[hitElement] = true
+            notify(hitElement, "Concessionaria MEKA: /catalogo | /testdrive ID | /comprarcarro ID")
+        end
+    end)
+    addEventHandler("onMarkerLeave", dealerMarker, function(leaveElement)
+        if getElementType(leaveElement) == "player" then dealerInside[leaveElement] = nil end
+    end)
+    notify(player, "Ponto da concessionaria salvo nesta posicao.")
+end)
+
 addCommandHandler("catalogo", function(player)
+    if not isAtDealer(player) then return end
     if not getAccountKey(player) then
         notify(player, "Entre na sua conta para consultar a concessionaria.")
         return
@@ -74,7 +147,7 @@ addCommandHandler("catalogo", function(player)
 end)
 
 addCommandHandler("comprarcarro", function(player, _, rawId)
-    if not isPlayerReady(player) then return end
+    if not isAtDealer(player) or not isPlayerReady(player) then return end
     local id = tonumber(rawId)
     if not id or id % 1 ~= 0 then
         notify(player, "Use: /comprarcarro ID")
@@ -101,6 +174,52 @@ addCommandHandler("comprarcarro", function(player, _, rawId)
     local vehicleId = rows and rows[1] and tonumber(rows[1].id) or 0
     notify(player, "Compra registrada: " .. item.name .. " (ID da garagem: " .. vehicleId .. ").")
     notify(player, "Use /garagem para retirar seu veiculo.")
+end)
+
+
+addCommandHandler("testdrive", function(player, _, rawId)
+    if not isAtDealer(player) or not isPlayerReady(player) then return end
+    if isElement(testVehicles[player]) then
+        notify(player, "Voce ja esta em um test-drive.")
+        return
+    end
+    local id = tonumber(rawId)
+    local item = id and getCatalogItem(id)
+    if not item then
+        notify(player, "Use: /testdrive ID do catalogo.")
+        return
+    end
+    local x, y, z = getElementPosition(player)
+    local _, _, rz = getElementRotation(player)
+    local vehicle = createVehicle(item.model, x + 4, y + 4, z + 0.5, 0, 0, rz)
+    if not vehicle then
+        notify(player, "Nao foi possivel iniciar o test-drive.")
+        return
+    end
+    setElementInterior(vehicle, getElementInterior(player))
+    setElementDimension(vehicle, getElementDimension(player))
+    setVehiclePlateText(vehicle, "TESTE")
+    setElementData(vehicle, "mekaGarage:testDrive", true, false)
+    testVehicles[player] = vehicle
+    warpPedIntoVehicle(player, vehicle)
+    notify(player, "Test-drive de " .. item.name .. " iniciado. Duracao: 60 segundos.")
+    setTimer(function(target, testVehicle)
+        if isElement(testVehicle) then destroyElement(testVehicle) end
+        if testVehicles[target] == testVehicle then testVehicles[target] = nil end
+        if isElement(target) then
+            if isPedInVehicle(target) == false then
+                notify(target, "Seu test-drive terminou.")
+            else
+                notify(target, "Seu test-drive terminou. O veiculo foi recolhido.")
+            end
+        end
+    end, 60000, 1, player, vehicle)
+end)
+
+addEventHandler("onPlayerQuit", root, function()
+    dealerInside[source] = nil
+    if isElement(testVehicles[source]) then destroyElement(testVehicles[source]) end
+    testVehicles[source] = nil
 end)
 
 addCommandHandler("garagem", function(player)
@@ -163,6 +282,10 @@ addCommandHandler("guardarcarro", function(player)
         return
     end
     local vehicle = getPedOccupiedVehicle(player)
+    if getElementData(vehicle, "mekaGarage:testDrive") then
+        notify(player, "Veiculo de test-drive nao pode ser guardado.")
+        return
+    end
     if getVehicleOccupant(vehicle, 0) ~= player then
         notify(player, "Somente o motorista pode guardar o veiculo.")
         return
@@ -203,6 +326,10 @@ addCommandHandler("vendercarro", function(player, _, rawId)
 end)
 
 addEventHandler("onResourceStop", resourceRoot, function()
+    for player, vehicle in pairs(testVehicles) do
+        if isElement(vehicle) then destroyElement(vehicle) end
+        testVehicles[player] = nil
+    end
     if connection then
         destroyElement(connection)
         connection = nil
