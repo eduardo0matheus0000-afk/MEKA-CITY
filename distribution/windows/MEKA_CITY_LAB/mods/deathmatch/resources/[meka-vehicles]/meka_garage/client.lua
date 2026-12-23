@@ -35,7 +35,7 @@ end
 local function rows() return ui.mode=="catalog" and ui.catalog or ui.owned end
 local function draw()
  if not ui.open then return end
- if sw~=guiGetScreenSize() then layout() end
+ local nw,nh=guiGetScreenSize();if nw~=sw or nh~=sh then layout() end
  local x,y,w,h,s=p.x,p.y,p.w,p.h,p.s
  local data=rows()
  box(x+7*s,y+9*s,w,h,tocolor(0,0,0,155))
