@@ -1,4 +1,4 @@
-# MEKA Garage & Dealership — 0.3.0
+# MEKA Garage & Dealership — 0.4.0
 
 Resource independente para o laboratorio MEKA CITY. Usa SQLite local (meka_garage.db) e contas MTA autenticadas.
 
@@ -10,12 +10,12 @@ Resource independente para o laboratorio MEKA CITY. Usa SQLite local (meka_garag
 
 Nao instalar no servidor principal antes dos testes.
 
-## Identidade visual
-- Interface desenhada em DX (DirectX) no cliente, sem bibliotecas externas.
-- Tema grafite/preto com vermelho MEKA, tipografia destacada e linhas de selecao.
-- Painel central responsivo, ajustado ao tamanho da tela.
-- Botoes e listas recebem clique; ESC ou FECHAR fecha a interface.
-- Abas de concessionaria e minha garagem compartilham o mesmo visual.
+## Identidade visual e previa dos veiculos
+- Interface DX grafite/preta com identidade vermelha MEKA.
+- Na concessionaria, a lista fica ao lado de um painel de previa; selecione um modelo para ver nome, ID do modelo e preco.
+- A previa atual e uma ilustracao vetorial 2D desenhada em tempo real por DirectX, sem arquivos externos ou dependencias.
+- Importante: essa arte e ilustrativa, nao e uma foto nem uma renderizacao fiel do modelo original GTA. Os modelos GTA:SA do catalogo continuam provisórios.
+- Painel responsivo, selecao por clique, rolagem da lista e fechamento com ESC.
 
 ## Configurar o ponto fisico da concessionaria
 1. Entre no servidor com uma conta que esteja no grupo ACL Admin.
@@ -45,6 +45,5 @@ Nao instalar no servidor principal antes dos testes.
 - Dinheiro, propriedade, IDs e operacoes de retirada/armazenamento sao validados no servidor. O cliente apenas solicita a acao.
 - A venda remove o registro da conta e paga metade do preco original.
 - Veiculos ativos sao controlados em memoria. Em reinicio do resource/servidor, veiculos em uso podem ser recolhidos e voltam a aparecer como guardados.
-- Catalogo usa modelos originais GTA:SA provisórios. Ainda nao sao os carros brasileiros personalizados da MEKA CITY.
 - Ainda nao ha financiamento, transferencia entre jogadores, seguro, garagem fisica, persistencia de danos ou salvamento de posicao/combustivel.
-- Esta versao ainda nao foi executada no servidor local. Teste interface, resolucoes diferentes, compra, retirada, guarda, acesso a veiculo alheio e reinicio antes de qualquer uso publico.
+- Esta versao ainda nao foi executada no servidor local. Teste o painel em resolucoes diferentes, clique/rolagem, compra, retirada, guarda, acesso a veiculo alheio e reinicio antes de qualquer uso publico.
