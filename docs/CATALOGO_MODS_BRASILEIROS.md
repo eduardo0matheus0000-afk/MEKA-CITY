@@ -54,3 +54,17 @@ A lista comunitária do fórum MTA relaciona recursos de proximidade, lockpick, 
 2. Auditar `mradar` e verificar conflito com o HUD da base `vrp`.
 3. Retomar assets brasileiros quando arquivos e licenças estiverem acessíveis.
 4. Não adicionar ao servidor ativo até teste local e registro de créditos/licenças.
+
+
+## Auditoria técnica detalhada — Newmodels v6 Red
+
+Repositório: [Fernando-A-Rocha/mta-add-models](https://github.com/Fernando-A-Rocha/mta-add-models).
+
+- README identifica o projeto como **Newmodels v6 Red**, que adiciona skins, veículos e objetos por alocação client-side de modelos.
+- Licença declarada: **GPL-3.0**. Distribuição/modificação deve respeitar os termos da GPL e manter avisos/código-fonte aplicáveis.
+- A árvore do repositório contém documentação, migração, exemplos de veículos e objetos e um resource `newmodels_red`.
+- A documentação exige **MTA 1.6 Nightly (recomenda a versão mais recente)**, cliente atualizado e conhecimento básico de Lua/modelos. O servidor MEKA local foi confirmado anteriormente como MTA 1.6, mas ainda não foi confirmado como Nightly. Portanto, **não instalar na instância atual** até confirmar a build e testar numa cópia isolada.
+- O sistema faz os clientes baixarem os arquivos de modelos ao entrar; considerar tamanho total do pack e impacto no tempo de conexão.
+- A migração de versões antigas pode exigir mudanças em scripts que usam element data; não misturar versões nem migrar diretamente o `vrp`.
+
+**Resultado:** recurso promissor para suportar futuros veículos/skins exclusivos, mas não é um pack de carros pronto. Fica aprovado apenas para avaliação em laboratório depois de confirmar a versão Nightly e revisar a documentação completa. Nenhum arquivo foi instalado no servidor MEKA.
