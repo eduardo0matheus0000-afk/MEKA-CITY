@@ -31,3 +31,26 @@ Atualizado em 22/12/2026. Esta lista é uma triagem inicial, não uma declaraç�
 ## Limitação desta rodada
 
 Os links diretos dos ZIPs foram identificados nas páginas, mas o ambiente de trabalho não conseguiu estabelecer conexão para baixar os arquivos. Portanto, nenhum ZIP foi incorporado ao repositório ou declarado seguro/testado nesta etapa.
+ 
+
+## Novos achados — segunda triagem (22/12/2026)
+
+### Veículos recentes
+- [Pack de carros e motos com placas brasileiras](https://www.mtaresources.com.br/resource/99-pack-de-carros-e-mots-mta-sa): página indica publicação em 09/07/2026, mas exige autenticação para acessar ações e não expõe autoria, licença ou arquivos. **Não aprovado.**
+- [Toyota Hilux Polícia](https://www.mtaresources.com.br/resource/202-toyota-hilux-policia-para-mta): página indica 26/07/2026, mas exige login com Discord; autoria/licença e conteúdo não estão visíveis. **Não aprovado.**
+
+A lista do portal também mostra Nivus, Ranger, BMW GS, Blazer e SW4 policiais. Textos promocionais e contagem de downloads não comprovam qualidade técnica nem autorização de redistribuição.
+
+### Sistemas e bibliotecas com código público
+- [mradar](https://github.com/rifleh700/mradar): repositório público para radar/HUD refeito para MTA:SA, licença MIT, atualizado em 03/09/2026. **Candidato para laboratório**; revisar meta.xml, dependências e conflito com HUD da base.
+- [Add Models](https://github.com/Fernando-A-Rocha/mta-add-models): recurso para adicionar modelos ao MTA, licença GPL-3.0, atualizado em 10/12/2026. **Candidato técnico prioritário** para teste isolado de modelos customizados.
+- [DGS](https://github.com/thisdp/dgs): biblioteca DX GUI; README declara DGS Public License (DPL v1) e proíbe republicar edições. **Não copiar para pacote distribuído** sem autorização compatível.
+- [Lockpicking Mechanic](https://github.com/httpRick/lockpick): README descreve mecânica Lua client-side e modelos originais; licença explícita não localizada nesta triagem. **Em espera** até confirmar licença e revisar meta.xml/código.
+
+A lista comunitária do fórum MTA relaciona recursos de proximidade, lockpick, HUD, DGS, radar e novos modelos. A planilha indica atualização em 19/11/2025; é ponto de partida, não certificação.
+
+## Próxima ordem de trabalho
+1. Testar `mta-add-models` em cópia limpa e isolada do MTA 1.6.
+2. Auditar `mradar` e verificar conflito com o HUD da base `vrp`.
+3. Retomar assets brasileiros quando arquivos e licenças estiverem acessíveis.
+4. Não adicionar ao servidor ativo até teste local e registro de créditos/licenças.
