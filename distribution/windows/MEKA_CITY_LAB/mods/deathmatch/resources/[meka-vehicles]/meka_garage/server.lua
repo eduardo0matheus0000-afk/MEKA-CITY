@@ -78,7 +78,7 @@ addEventHandler("onResourceStart", resourceRoot, function()
             addEventHandler("onMarkerHit", dealerMarker, function(hitElement, matchingDimension)
                 if matchingDimension and getElementType(hitElement) == "player" then
                     dealerInside[hitElement] = true
-                    notify(hitElement, "Concessionaria MEKA: /catalogo | /testdrive ID | /comprarcarro ID")
+                    triggerClientEvent(hitElement, "mekaGarage:open", resourceRoot, MEKA_GARAGE.catalog)
                 end
             end)
             addEventHandler("onMarkerLeave", dealerMarker, function(leaveElement)
@@ -125,13 +125,61 @@ addCommandHandler("meka_setloja", function(player)
     addEventHandler("onMarkerHit", dealerMarker, function(hitElement, matchingDimension)
         if matchingDimension and getElementType(hitElement) == "player" then
             dealerInside[hitElement] = true
-            notify(hitElement, "Concessionaria MEKA: /catalogo | /testdrive ID | /comprarcarro ID")
+            triggerClientEvent(hitElement, "mekaGarage:open", resourceRoot, MEKA_GARAGE.catalog)
         end
     end)
     addEventHandler("onMarkerLeave", dealerMarker, function(leaveElement)
         if getElementType(leaveElement) == "player" then dealerInside[leaveElement] = nil end
     end)
     notify(player, "Ponto da concessionaria salvo nesta posicao.")
+end)
+
+
+addEvent("mekaGarage:requestBuy", true)
+addEventHandler("mekaGarage:requestBuy", resourceRoot, function(id)
+    local player = client
+    if not isElement(player) or not dealerInside[player] or not isPlayerReady(player) then return end
+    id = tonumber(id)
+    if not id or id % 1 ~= 0 then return end
+    local item = getCatalogItem(id)
+    if not item then notify(player, "Veiculo invalido.") return end
+    if getPlayerMoney(player) < item.price then notify(player, "Dinheiro insuficiente.") return end
+    local accountName = getAccountKey(player)
+    local ok = dbExec(connection,
+        "INSERT INTO owned_vehicles (account, model, label, price) VALUES (?, ?, ?, ?)",
+        accountName, item.model, item.name, item.price)
+    if not ok then notify(player, "Falha ao registrar a compra.") return end
+    takePlayerMoney(player, item.price)
+    local rows = dbPoll(dbQuery(connection, "SELECT last_insert_rowid() AS id"), -1)
+    local vehicleId = rows and rows[1] and tonumber(rows[1].id) or 0
+    notify(player, "Compra realizada: " .. item.name .. " | ID " .. vehicleId)
+    triggerClientEvent(player, "mekaGarage:purchaseResult", resourceRoot, true, "Compra realizada com sucesso!")
+end)
+
+addEvent("mekaGarage:requestTestDrive", true)
+addEventHandler("mekaGarage:requestTestDrive", resourceRoot, function(id)
+    local player = client
+    if not isElement(player) or not dealerInside[player] or not isPlayerReady(player) then return end
+    id = tonumber(id)
+    local item = id and getCatalogItem(id)
+    if not item then notify(player, "Veiculo invalido.") return end
+    if isElement(testVehicles[player]) then notify(player, "Voce ja esta em um test-drive.") return end
+    local x, y, z = getElementPosition(player)
+    local _, _, rz = getElementRotation(player)
+    local vehicle = createVehicle(item.model, x + 4, y + 4, z + 0.5, 0, 0, rz)
+    if not vehicle then notify(player, "Nao foi possivel iniciar o test-drive.") return end
+    setElementInterior(vehicle, getElementInterior(player))
+    setElementDimension(vehicle, getElementDimension(player))
+    setVehiclePlateText(vehicle, "TESTE")
+    setElementData(vehicle, "mekaGarage:testDrive", true, false)
+    testVehicles[player] = vehicle
+    warpPedIntoVehicle(player, vehicle)
+    notify(player, "Test-drive de " .. item.name .. " iniciado por 60 segundos.")
+    setTimer(function(target, testVehicle)
+        if isElement(testVehicle) then destroyElement(testVehicle) end
+        if testVehicles[target] == testVehicle then testVehicles[target] = nil end
+        if isElement(target) then notify(target, "Seu test-drive terminou.") end
+    end, 60000, 1, player, vehicle)
 end)
 
 addCommandHandler("catalogo", function(player)
