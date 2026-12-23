@@ -19,7 +19,7 @@ Get-ChildItem -LiteralPath $ResourcesPath -Directory -Recurse | ForEach-Object {
     }
 }
 
-$missing = New-Object System.Collections.Generic.List[string]
+if ($resourceMap.Count -eq 0) {\n    Write-Host "Nenhum resource com meta.xml foi encontrado. Verificacao cancelada para evitar falso OK." -ForegroundColor Red\n    exit 3\n}\n\n$missing = New-Object System.Collections.Generic.List[string]
 $checked = 0
 
 foreach ($entry in $resourceMap.GetEnumerator()) {
