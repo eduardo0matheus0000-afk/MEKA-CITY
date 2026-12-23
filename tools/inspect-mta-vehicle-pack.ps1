@@ -3,7 +3,8 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$ZipPath,
     [string]$OutputDirectory = ".\meka-asset-audit",
-    [int]$MaxTextFileBytes = 2097152
+    [int]$MaxTextFileBytes = 2097152,
+    [long]$MaxEntryBytes = 536870912
 )
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.IO.Compression
@@ -26,9 +27,15 @@ try {
             $status = "BLOQUEAR-REVISAR"
             $findings.Add("Extensão executável/suspeita: $($entry.FullName)")
         } elseif ($entry.Length -eq 0) { $status = "VAZIO" }
-        $stream = $entry.Open()
-        try { $entryHash = ([BitConverter]::ToString($sha.ComputeHash($stream))).Replace("-", "").ToLowerInvariant() }
-        finally { $stream.Dispose() }
+        $entryHash = ""
+        if ($entry.Length -gt $MaxEntryBytes) {
+            $status = "GRANDE-REVISAR"
+            $findings.Add("Arquivo excede limite de leitura/hash: $($entry.FullName) ($($entry.Length) bytes)")
+        } else {
+            $stream = $entry.Open()
+            try { $entryHash = ([BitConverter]::ToString($sha.ComputeHash($stream))).Replace("-", "").ToLowerInvariant() }
+            finally { $stream.Dispose() }
+        }
         $rows.Add([pscustomobject]@{ Caminho=$entry.FullName; Extensao=$ext; Bytes=$entry.Length; SHA256=$entryHash; Status=$status })
         if (($textExtensions -contains $ext) -and $entry.Length -le $MaxTextFileBytes) {
             $readerStream = $entry.Open()
@@ -62,6 +69,7 @@ $summary = @(
     "Lua: $(($rows | Where-Object Extensao -eq '.lua').Count)",
     "XML: $(($rows | Where-Object Extensao -eq '.xml').Count)",
     "Arquivos que exigem bloqueio/revisao: $(($rows | Where-Object Status -eq 'BLOQUEAR-REVISAR').Count)",
+    "Arquivos grandes ignorados no hash: $(($rows | Where-Object Status -eq 'GRANDE-REVISAR').Count)",
     "",
     "ATENCAO: ferramenta estatica. Nao extrai, nao executa scripts, nao valida geometria DFF/TXD e nao comprova licenca/autorizacao.",
     "",
