@@ -83,3 +83,21 @@ Os itens abaixo foram encontrados em publicações da comunidade MTA Brasil. Sã
 | [Favela CJ super leve](https://www.mtabrasil.com.br/2023/02/favela-cj-super-leve.html) | Publicação de 16/02/2023 descreve mapa low-poly na Grove, spawn, portão e ACL FXR. | Candidato leve para teste, mas ACL/script precisa ser revisado e autorização confirmada. |
 
 **Prioridade de pesquisa:** inspecionar primeiro o mapa de Favela pra Roleplay e a Favela da MLC, mantendo cada mapa em dimensão/área de teste. Não combinar vários mapas antes de conferir coordenadas e colisões. A página de publicação não comprova licença de redistribuição; manter créditos e pedir autorização ao autor quando necessário.
+
+
+## Ferramentas de distribuição de modelos — 22/12/2026
+
+### Mod Downloader
+- Repositório: [Fernando-A-Rocha/mta-mod-downloader](https://github.com/Fernando-A-Rocha/mta-mod-downloader).
+- Licença declarada no GitHub: **GPL-3.0**.
+- O README descreve um painel CEGUI para o jogador ativar/desativar mods de substituição (skins, veículos, objetos/armas), permissões por mod e opção alternativa de interface DGS.
+- O resource administra a lista de arquivos em `meta.xml`; os arquivos de modelos precisam estar no servidor. O README também inclui exemplos de mods de terceiros, que não devem ser redistribuídos sem verificar os créditos/licenças próprios.
+- **Situação:** candidato para laboratório, não instalado. Testar primeiro com a interface CEGUI padrão, sem DGS; revisar `meta.xml`, permissões e scripts de armazenamento antes de iniciar. Não conectar ao `vrp` até confirmar compatibilidade e experiência do jogador.
+
+### Referência oficial de resources MTA
+- [multitheftauto/mtasa-resources](https://github.com/multitheftauto/mtasa-resources) mantém a coleção de resources que acompanha o MTA; o repositório declara licença MIT, salvo indicação diferente por recurso.
+- Usar como referência para comparar resources padrão e dependências, não como substituto automático dos resources específicos do gamemode MEKA.
+- A documentação do MTA define resource como uma pasta ou ZIP com `meta.xml`; cada resource deve ser inspecionado e iniciado separadamente.
+
+### Lista comunitária de código aberto
+- [awesome-mta-sa](https://github.com/AlexRazor1337/awesome-mta-sa) reúne recursos, bibliotecas, gamemodes e mapas gratuitos/de código aberto. É um índice de descoberta, não certificação: conferir a licença do repositório original e as dependências de cada projeto antes de usar.
