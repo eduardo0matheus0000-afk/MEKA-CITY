@@ -1,148 +1,135 @@
-local window, grid, infoLabel
-local buyButton, testButton, garageButton, closeButton
-local retrieveButton, storeButton, refreshButton, backButton
-local currentMode = "catalog"
-local selectedVehicleId
-local ownedRows = {}
-
-local function closeDealer()
-    if isElement(window) then destroyElement(window) end
-    window, grid, infoLabel = nil, nil, nil
-    buyButton, testButton, garageButton, closeButton = nil, nil, nil, nil
-    retrieveButton, storeButton, refreshButton, backButton = nil, nil, nil, nil
-    showCursor(false)
+local sw,sh=guiGetScreenSize()
+local ui={open=false,mode="catalog",catalog={},owned={},selected=nil,msg="",msgUntil=0}
+local p={}
+local function layout()
+ sw,sh=guiGetScreenSize()
+ local s=math.max(0.72,math.min(1.12,math.min(sw/1280,sh/720)))
+ local w,h=math.min(900*s,sw-24),math.min(590*s,sh-24)
+ p={x=(sw-w)/2,y=(sh-h)/2,w=w,h=h,s=s,header=76*s,footer=78*s}
+ p.listY=p.y+p.header+18*s;p.listH=p.h-p.header-p.footer-36*s;p.rowH=52*s
 end
-
-local function selectedId()
-    if not isElement(grid) then return false end
-    local row = guiGridListGetSelectedItem(grid)
-    if not row or row < 0 then return false end
-    return tonumber(guiGridListGetItemData(grid, row, 1))
+local function closeUI() ui.open=false;showCursor(false) end
+local function openUI(mode)
+ ui.open=true;ui.mode=mode or "catalog";ui.selected=nil;ui.msg=""
+ layout();showCursor(true)
+ if ui.mode=="owned" then triggerServerEvent("mekaGarage:requestOwned",resourceRoot) end
 end
-
-local function createBase(title, subtitle)
-    closeDealer()
-    local sw, sh = guiGetScreenSize()
-    local w, h = math.min(760, sw - 30), math.min(470, sh - 40)
-    local x, y = (sw - w) / 2, (sh - h) / 2
-    window = guiCreateWindow(x, y, w, h, title, false)
-    guiWindowSetSizable(window, false)
-    guiSetProperty(window, "CaptionColour", "FFE6E6E6")
-    infoLabel = guiCreateLabel(18, 30, w - 36, 28, subtitle, false, window)
-    guiLabelSetColor(infoLabel, 225, 225, 225)
-    grid = guiCreateGridList(18, 65, w - 36, h - 145, false, window)
-    showCursor(true)
-    return w, h
+local function notify(m) ui.msg=tostring(m or "");ui.msgUntil=getTickCount()+4500 end
+local function inside(x,y,w,h)
+ if not isCursorShowing() then return false end
+ local cx,cy=getCursorPosition();if not cx then return false end
+ cx,cy=cx*sw,cy*sh
+ return cx>=x and cx<=x+w and cy>=y and cy<=y+h
 end
-
-local function showCatalog(catalog)
-    currentMode = "catalog"
-    local w, h = createBase("MEKA CITY  |  CONCESSIONARIA",
-        "Escolha seu proximo veiculo. Test-drive gratuito de 60 segundos.")
-    guiGridListAddColumn(grid, "Veiculo", 0.42)
-    guiGridListAddColumn(grid, "Modelo", 0.20)
-    guiGridListAddColumn(grid, "Preco", 0.28)
-    for _, item in ipairs(catalog or {}) do
-        local row = guiGridListAddRow(grid)
-        guiGridListSetItemText(grid, row, 1, tostring(item.name), false, false)
-        guiGridListSetItemText(grid, row, 2, tostring(item.model), false, true)
-        guiGridListSetItemText(grid, row, 3, "R$ " .. tostring(item.price), false, true)
-        guiGridListSetItemData(grid, row, 1, tonumber(item.id))
-    end
-    buyButton = guiCreateButton(18, h - 65, 140, 38, "COMPRAR", false, window)
-    testButton = guiCreateButton(168, h - 65, 140, 38, "TEST-DRIVE", false, window)
-    garageButton = guiCreateButton(318, h - 65, 165, 38, "MINHA GARAGEM", false, window)
-    closeButton = guiCreateButton(w - 153, h - 65, 135, 38, "FECHAR", false, window)
-    addEventHandler("onClientGUIClick", buyButton, function()
-        local id = selectedId()
-        if not id then outputChatBox("#D71920[MEKA] #FFFFFFSelecione um veiculo.", 255,255,255,true) return end
-        triggerServerEvent("mekaGarage:requestBuy", resourceRoot, id)
-    end, false)
-    addEventHandler("onClientGUIClick", testButton, function()
-        local id = selectedId()
-        if not id then outputChatBox("#D71920[MEKA] #FFFFFFSelecione um veiculo.", 255,255,255,true) return end
-        triggerServerEvent("mekaGarage:requestTestDrive", resourceRoot, id)
-    end, false)
-    addEventHandler("onClientGUIClick", garageButton, function()
-        showOwned()
-    end, false)
-    addEventHandler("onClientGUIClick", closeButton, closeDealer, false)
+local function box(x,y,w,h,c) dxDrawRectangle(x,y,w,h,c,false) end
+local function txt(t,x,y,w,h,z,c,a,f)
+ dxDrawText(tostring(t or ""),x,y,x+w,y+h,c,z,f or "default",a or "left","center",true,false,false,true)
 end
-
-function showOwned()
-    currentMode = "owned"
-    local w, h = createBase("MEKA CITY  |  MINHA GARAGEM",
-        "Seus veiculos ficam vinculados a sua conta. /minhagaragem abre esta tela.")
-    guiGridListAddColumn(grid, "ID", 0.14)
-    guiGridListAddColumn(grid, "Veiculo", 0.48)
-    guiGridListAddColumn(grid, "Estado", 0.25)
-    retrieveButton = guiCreateButton(18, h - 65, 140, 38, "RETIRAR", false, window)
-    storeButton = guiCreateButton(168, h - 65, 140, 38, "GUARDAR", false, window)
-    refreshButton = guiCreateButton(318, h - 65, 140, 38, "ATUALIZAR", false, window)
-    backButton = guiCreateButton(468, h - 65, 120, 38, "VOLTAR", false, window)
-    closeButton = guiCreateButton(w - 153, h - 65, 135, 38, "FECHAR", false, window)
-    addEventHandler("onClientGUIClick", retrieveButton, function()
-        local id = selectedId()
-        if not id then outputChatBox("#D71920[MEKA] #FFFFFFSelecione um veiculo.", 255,255,255,true) return end
-        triggerServerEvent("mekaGarage:requestRetrieve", resourceRoot, id)
-    end, false)
-    addEventHandler("onClientGUIClick", storeButton, function()
-        local id = selectedId()
-        if not id then outputChatBox("#D71920[MEKA] #FFFFFFSelecione o veiculo que deseja guardar.", 255,255,255,true) return end
-        triggerServerEvent("mekaGarage:requestStore", resourceRoot, id)
-    end, false)
-    addEventHandler("onClientGUIClick", refreshButton, function()
-        triggerServerEvent("mekaGarage:requestOwned", resourceRoot)
-    end, false)
-    addEventHandler("onClientGUIClick", backButton, function()
-        triggerServerEvent("mekaGarage:requestCatalog", resourceRoot)
-    end, false)
-    addEventHandler("onClientGUIClick", closeButton, closeDealer, false)
-    triggerServerEvent("mekaGarage:requestOwned", resourceRoot)
+local function button(id,t,x,y,w,h,red)
+ local hov=inside(x,y,w,h)
+ box(x,y,w,h,red and (hov and tocolor(245,55,62,255) or tocolor(205,25,35,255)) or (hov and tocolor(65,69,78,255) or tocolor(42,45,52,255)))
+ box(x,y,w,2*p.s,red and tocolor(255,90,95,255) or tocolor(95,99,108,255))
+ txt(t,x,y,w,h,.9*p.s,tocolor(255,255,255,255),"center","default-bold")
+ p["b"..id]={x=x,y=y,w=w,h=h}
 end
-
-addEvent("mekaGarage:open", true)
-addEventHandler("mekaGarage:open", resourceRoot, function(catalog)
-    showCatalog(catalog)
+local function rows() return ui.mode=="catalog" and ui.catalog or ui.owned end
+local function draw()
+ if not ui.open then return end
+ if sw~=guiGetScreenSize() then layout() end
+ local x,y,w,h,s=p.x,p.y,p.w,p.h,p.s
+ local data=rows()
+ box(x+7*s,y+9*s,w,h,tocolor(0,0,0,155))
+ box(x,y,w,h,tocolor(17,19,23,250))
+ box(x,y,w,5*s,tocolor(215,25,32,255))
+ box(x,y+5*s,w,p.header-5*s,tocolor(25,28,34,255))
+ txt("MEKA",x+24*s,y+10*s,180*s,34*s,1.55*s,tocolor(250,250,250,255),"left","default-bold")
+ txt("CITY  /  AUTO CENTER",x+25*s,y+42*s,260*s,18*s,.76*s,tocolor(225,40,48,255),"left","default-bold")
+ txt(ui.mode=="catalog" and "CONCESSIONARIA" or "MINHA GARAGEM",x+300*s,y+15*s,w-325*s,28*s,1.05*s,tocolor(245,245,245,255),"right","default-bold")
+ txt(ui.mode=="catalog" and "Escolha seu proximo veiculo" or "Veiculos vinculados a sua conta",x+300*s,y+43*s,w-325*s,18*s,.75*s,tocolor(165,170,180,255),"right")
+ local ly=p.listY
+ box(x+18*s,ly,w-36*s,32*s,tocolor(35,39,47,255))
+ if ui.mode=="catalog" then
+  txt("VEICULO",x+30*s,ly,330*s,32*s,.72*s,tocolor(185,190,200,255),"left","default-bold")
+  txt("MODELO",x+390*s,ly,110*s,32*s,.72*s,tocolor(185,190,200,255),"center","default-bold")
+  txt("PRECO",x+520*s,ly,w-550*s,32*s,.72*s,tocolor(185,190,200,255),"right","default-bold")
+ else
+  txt("ID",x+30*s,ly,70*s,32*s,.72*s,tocolor(185,190,200,255),"left","default-bold")
+  txt("VEICULO",x+120*s,ly,350*s,32*s,.72*s,tocolor(185,190,200,255),"left","default-bold")
+  txt("STATUS",x+520*s,ly,w-550*s,32*s,.72*s,tocolor(185,190,200,255),"right","default-bold")
+ end
+ p.rowHit={}
+ local startY=ly+38*s
+ local maxRows=math.max(1,math.floor((p.listH-42*s)/(p.rowH+5*s)))
+ local first=ui.selected and ui.selected>maxRows and ui.selected-maxRows+1 or 1
+ for i=first,math.min(#data,first+maxRows-1) do
+  local item=data[i];local ry=startY+(i-first)*(p.rowH+5*s)
+  local selected=ui.selected==i
+  local hov=inside(x+18*s,ry,w-36*s,p.rowH)
+  box(x+18*s,ry,w-36*s,p.rowH,selected and tocolor(75,31,37,255) or (hov and tocolor(43,47,55,255) or tocolor(29,32,38,255)))
+  if selected then box(x+18*s,ry,4*s,p.rowH,tocolor(230,35,43,255)) end
+  if ui.mode=="catalog" then
+   txt(item.name,x+32*s,ry,330*s,p.rowH,.95*s,tocolor(245,245,245,255),"left","default-bold")
+   txt(item.model,x+390*s,ry,110*s,p.rowH,.88*s,tocolor(180,185,195,255),"center")
+   txt("R$ "..tostring(item.price),x+520*s,ry,w-550*s,p.rowH,.92*s,tocolor(245,195,70,255),"right","default-bold")
+  else
+   txt(item.id,x+32*s,ry,70*s,p.rowH,.9*s,tocolor(245,195,70,255),"left","default-bold")
+   txt(tostring(item.label).." / "..tostring(item.model),x+120*s,ry,350*s,p.rowH,.9*s,tocolor(245,245,245,255),"left","default-bold")
+   txt(item.state,x+520*s,ry,w-550*s,p.rowH,.82*s,item.state=="FORA" and tocolor(245,190,70,255) or tocolor(100,220,150,255),"right","default-bold")
+  end
+  p.rowHit[i]={x=x+18*s,y=ry,w=w-36*s,h=p.rowH}
+ end
+ if #data==0 then txt(ui.mode=="catalog" and "Catalogo indisponivel." or "Sua garagem esta vazia. Compre seu primeiro veiculo!",x+35*s,startY+20*s,w-70*s,65*s,.9*s,tocolor(165,170,180,255),"center") end
+ box(x,y+h-p.footer,w,p.footer,tocolor(24,27,33,255))
+ txt(ui.msg~="" and getTickCount()<ui.msgUntil and ui.msg or (ui.mode=="catalog" and "TEST-DRIVE GRATUITO  |  60 SEGUNDOS" or "Selecione um veiculo para retirar ou guardar"),x+22*s,y+h-p.footer+6*s,w-44*s,20*s,.72*s,tocolor(225,195,135,255),"left")
+ local by=y+h-43*s
+ if ui.mode=="catalog" then
+  button("buy","COMPRAR",x+20*s,by,145*s,31*s,true)
+  button("test","TEST-DRIVE",x+174*s,by,145*s,31*s,false)
+  button("garage","MINHA GARAGEM",x+328*s,by,175*s,31*s,false)
+ else
+  button("retrieve","RETIRAR",x+20*s,by,130*s,31*s,true)
+  button("store","GUARDAR",x+159*s,by,130*s,31*s,false)
+  button("refresh","ATUALIZAR",x+298*s,by,130*s,31*s,false)
+  button("back","VOLTAR",x+437*s,by,115*s,31*s,false)
+ end
+ button("close","FECHAR",x+w-145*s,by,125*s,31*s,false)
+end
+local function hit(id) local b=p["b"..id];return b and inside(b.x,b.y,b.w,b.h) end
+local function selectedAction(action)
+ local item=ui.selected and rows()[ui.selected]
+ if not item then notify("Selecione um veiculo primeiro.");return end
+ local id=tonumber(item.id)
+ if action=="buy" then triggerServerEvent("mekaGarage:requestBuy",resourceRoot,id)
+ elseif action=="test" then triggerServerEvent("mekaGarage:requestTestDrive",resourceRoot,id)
+ elseif action=="retrieve" then triggerServerEvent("mekaGarage:requestRetrieve",resourceRoot,id)
+ elseif action=="store" then triggerServerEvent("mekaGarage:requestStore",resourceRoot,id) end
+end
+addEventHandler("onClientRender",root,draw)
+addEventHandler("onClientClick",root,function(btn,state)
+ if not ui.open or btn~="left" or state~="down" then return end
+ if hit("close") then closeUI();return end
+ if ui.mode=="catalog" then
+  if hit("buy") then selectedAction("buy")
+  elseif hit("test") then selectedAction("test")
+  elseif hit("garage") then openUI("owned") end
+ else
+  if hit("retrieve") then selectedAction("retrieve")
+  elseif hit("store") then selectedAction("store")
+  elseif hit("refresh") then triggerServerEvent("mekaGarage:requestOwned",resourceRoot)
+  elseif hit("back") then triggerServerEvent("mekaGarage:requestCatalog",resourceRoot) end
+ end
+ for i,r in pairs(p.rowHit or {}) do if inside(r.x,r.y,r.w,r.h) then ui.selected=i;break end end
 end)
-
-addEvent("mekaGarage:ownedList", true)
-addEventHandler("mekaGarage:ownedList", resourceRoot, function(rows)
-    if currentMode ~= "owned" or not isElement(grid) then return end
-    ownedRows = rows or {}
-    guiGridListClear(grid)
-    for _, item in ipairs(ownedRows) do
-        local row = guiGridListAddRow(grid)
-        guiGridListSetItemText(grid, row, 1, tostring(item.id), false, true)
-        guiGridListSetItemText(grid, row, 2, tostring(item.label) .. " (" .. tostring(item.model) .. ")", false, false)
-        guiGridListSetItemText(grid, row, 3, tostring(item.state), false, false)
-        guiGridListSetItemData(grid, row, 1, tonumber(item.id))
-    end
-    if #ownedRows == 0 and isElement(infoLabel) then
-        guiSetText(infoLabel, "Sua garagem esta vazia. Compre um veiculo na concessionaria.")
-    elseif isElement(infoLabel) then
-        guiSetText(infoLabel, "Selecione um veiculo. Para guardar, esteja como motorista dele.")
-    end
+addEventHandler("onClientKey",root,function(key,press)
+ if ui.open and press and key=="escape" then cancelEvent();closeUI() end
 end)
-
-addEvent("mekaGarage:purchaseResult", true)
-addEventHandler("mekaGarage:purchaseResult", resourceRoot, function(success, message)
-    if isElement(infoLabel) then
-        guiSetText(infoLabel, tostring(message))
-        guiLabelSetColor(infoLabel, success and 120 or 255, success and 220 or 100, success and 140 or 100)
-    end
-end)
-
-addEvent("mekaGarage:garageActionResult", true)
-addEventHandler("mekaGarage:garageActionResult", resourceRoot, function(message)
-    if isElement(infoLabel) then guiSetText(infoLabel, tostring(message)) end
-    if currentMode == "owned" then
-        triggerServerEvent("mekaGarage:requestOwned", resourceRoot)
-    end
-end)
-
-addCommandHandler("minhagaragem", function()
-    showOwned()
-end)
-
-addEventHandler("onClientResourceStop", resourceRoot, closeDealer)
+addEvent("mekaGarage:open",true)
+addEventHandler("mekaGarage:open",resourceRoot,function(catalog) ui.catalog=catalog or {};openUI("catalog") end)
+addEvent("mekaGarage:ownedList",true)
+addEventHandler("mekaGarage:ownedList",resourceRoot,function(list) if ui.open and ui.mode=="owned" then ui.owned=list or {};ui.selected=nil end end)
+addEvent("mekaGarage:purchaseResult",true)
+addEventHandler("mekaGarage:purchaseResult",resourceRoot,function(ok,msg) notify(msg);if ok and ui.mode=="owned" then triggerServerEvent("mekaGarage:requestOwned",resourceRoot) end end)
+addEvent("mekaGarage:garageActionResult",true)
+addEventHandler("mekaGarage:garageActionResult",resourceRoot,function(msg) notify(msg);if ui.mode=="owned" then triggerServerEvent("mekaGarage:requestOwned",resourceRoot) end end)
+addCommandHandler("minhagaragem",function() openUI("owned") end)
+addEventHandler("onClientResourceStop",resourceRoot,closeUI)
