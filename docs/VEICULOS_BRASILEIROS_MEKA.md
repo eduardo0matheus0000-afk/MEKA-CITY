@@ -103,3 +103,22 @@ A própria página de envio do MTA Brasil informa que modificações de veículo
 
 ### Decisão desta rodada
 Nenhum novo veículo foi aprovado. As publicações encontradas não demonstram autorização suficiente para hospedar e distribuir os arquivos aos jogadores. Permanecem como prioridades de contato a Saveiro Surf + Som (ID 605) e a Saveiro GL, sem integração até confirmação escrita, identificação dos titulares e inspeção técnica dos arquivos. Nenhum ZIP foi baixado, extraído ou testado nesta rodada.
+
+
+## Execução da coleta — 22/12/2026
+
+Foi adicionada a ferramenta `tools/download-meka-vehicle-packs.ps1` para baixar o ZIP público do pack de viaturas leves do MTA Brasil e colocá-lo em uma área de staging, com hash SHA-256 e inventário do ZIP. A ferramenta bloqueia a extração quando encontra extensões executáveis/scripts suspeitas e não instala automaticamente arquivos nos resources.
+
+- Página do pack: https://www.mtabrasil.com.br/2020/08/mtasa-pack-de-viaturas-leves.html
+- URL direta indicada pela publicação: https://site.mtabrasil.com.br/publicacoes/uploads/arquivos/mtasa_pack_de_viaturas_leves.zip
+- Conteúdo anunciado: S10 PRF, Spin PMESP, Voyage GCM e Ranger PMERJ.
+- O conversor/editor informa que as viaturas não foram criadas por ele; os comentários citam CentralMods e RetrKill0 como créditos. Os titulares originais ainda precisam ser identificados.
+- Estado operacional nesta sessão: tentativa de download pela infraestrutura disponível falhou no acesso ao host do ZIP. Nenhum arquivo foi obtido, inspecionado, extraído ou instalado. A ferramenta está preparada para executar o download diretamente no Windows do servidor quando for possível rodá-la.
+- Outros packs pesquisados: pack de carros leves de 88 MB e pack de motos de 25 MB. Os links de destino estão indisponíveis/obsoletos na consulta atual; não foram incluídos no downloader.
+
+Comando no Windows, quando estiver no PC, a partir da raiz do repositório:
+```powershell
+powershell -ExecutionPolicy Bypass -File ".\tools\download-meka-vehicle-packs.ps1"
+```
+
+A pasta `incoming` é apenas staging. Após o inventário e a inspeção dos arquivos, será feita a conversão para resources MTA e integração controlada na pasta `server/mods/deathmatch/resources/[meka-vehicles]`.
