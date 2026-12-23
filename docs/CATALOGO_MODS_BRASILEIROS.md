@@ -139,3 +139,35 @@ Os itens abaixo foram encontrados em publicações da comunidade MTA Brasil. Sã
 4. Não considerar contagem de downloads, título "HD", visualização de página ou data recente como prova de qualidade, segurança ou licença.
 5. Cada veículo deverá ser inspecionado em DFF/TXD/COL, tamanho, colisão, handling, iluminação, portas/peças, LOD, ID/modelo e dependências. Testar um por vez em servidor de laboratório.
 6. Nenhum desses arquivos foi baixado, validado ou incorporado nesta triagem. Publicações que apenas convertem ou republicam modelos não comprovam direito de redistribuição.
+
+
+## Frota de emergência e serviços públicos — 22/12/2026
+
+| Categoria | Candidato encontrado | Créditos / riscos | Decisão |
+|---|---|---|---|
+| SAMU | [Ambulância SAMU — MTA Brasil](https://www.mtabrasil.com.br/2019/12/ambulancia-samu.html) | A publicação lista modelo InquisidorMODS, edições Vermilion093 e RetrKill0, giroflex Junior_Djjr e pintura _Mazen_. Há comentários questionando créditos. | Não aprovar até confirmar autorização com os titulares e conferir o arquivo original. |
+| SAMU | [Helicóptero SAMU 2019](https://www.mtabrasil.com.br/2019/10/helicoptero-da-samu-2019.html) | Autor indicado: TopZera; usa Police Maverick, ID 497. | Candidato visual; verificar modelo, licença e compatibilidade. |
+| SAMU | [Sistema SAMU + gerenciamento de chamadas](https://www.mtabrasil.com.br/2021/10/sistema-samu-gerenciamento-de-chamadas.html) | Autor indicado: LG7; comando /192. | Avaliar código isolado; não substituir saúde/hospital do gamemode sem integração. |
+| SAMU | [Sistema SAMU + aplicativo](https://www.mtabrasil.com.br/2021/10/sistema-samu-aplicativo.html) | Usa /192 e /cancelar; ACL Samu; arquivo com senha externa. | Bloqueado até obter código-fonte e verificar dependências/licença. |
+| Bombeiros | [Viatura Bombeiro](https://www.mtabrasil.com.br/2020/04/viatura-bombeiro.html) e [Caminhão Bombeiro](https://www.mtabrasil.com.br/2020/04/caminhao-bombeiro.html) | Publicações sem ficha técnica/licença clara dos modelos. | Referências para pesquisa, não aprovadas para integração. |
+| Emergência | [Giroflex Real 2.0](https://www.mtabrasil.com.br/2021/10/sistema-giroflex-real-20-mtasa.html) | Autor indicado: LG7; comandos J/K. | Candidato de laboratório; conferir binds e conflito com controles da base. |
+
+### Estrutura de garagem definida
+
+A frota será separada por função, mantendo cada resource independente e com meta.xml próprio:
+
+- [meka-vehicles]/policia/ — PMESP, PRF, GCM e Polícia Civil.
+- [meka-vehicles]/civis/ — compactos, sedãs, SUVs, picapes e utilitários.
+- [meka-vehicles]/motos/ — motos civis e de serviço.
+- [meka-vehicles]/emergencia/ — ambulâncias, viaturas médicas e helicópteros autorizados.
+- [meka-vehicles]/bombeiros/ — caminhões e veículos de resgate.
+- [meka-vehicles]/servicos/ — coleta, manutenção, transporte e veículos de trabalho.
+
+Essa é a organização-alvo; as pastas só recebem recursos depois da validação. Não mover resources existentes do vrp nem renomear dependências sem revisar os includes.
+
+### Regras extras para sistemas de emergência
+
+- Sistemas antigos de SAMU podem alterar vida, morte, hospital, ACL e comandos de cura; não iniciar junto com o vrp sem revisar conflitos.
+- Nunca conceder Admin ou resource.* amplo para fazer um pacote funcionar. Criar ACL mínima somente após revisar o código e as permissões necessárias.
+- Conflito de autoria, arquivo protegido/compilado sem fonte ou senha de download sem licença verificável significa manter o item bloqueado.
+- Nenhum veículo ou sistema de emergência listado foi baixado, instalado ou testado no servidor MEKA nesta triagem.
