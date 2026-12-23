@@ -81,3 +81,25 @@ A própria página de envio do MTA Brasil informa que modificações de veículo
 - **Saveiro GL:** a publicação informa que o autor original está nas configurações do mod, mas o arquivo ainda não foi obtido/inspecionado. Fonte: [publicação da Saveiro GL](https://www.mtabrasil.com.br/2017/03/mod-carro-saveiro-gl.html).
 - **Saveiro G4/G2:** ficam descartadas enquanto a própria publicação indicar autor desconhecido. Fontes: [Saveiro G4](https://www.mtabrasil.com.br/2019/03/veiculo-saveiro-g4.html) e [Saveiro G2](https://www.mtabrasil.com.br/2019/03/veiculo-saveiro-g2.html).
 - **Decisão:** nenhuma opção atualmente reúne evidência suficiente para ser empacotada e redistribuída pela MEKA CITY. Não houve download, inspeção de arquivos nem teste em jogo nesta etapa.
+
+
+## Nova rodada de pesquisa — 22/12/2026
+
+### Modelos brasileiros adicionais avaliados
+| Modelo | Fonte | Resultado da triagem |
+|---|---|---|
+| Gol G3 | [MTA Brasil — Gol G3](https://www.mtabrasil.com.br/2014/12/gol-g3-mta.html) | Publicação antiga, sem titular/licença de redistribuição claramente identificados. Não aprovado. |
+| Gol G4 | [MTA Brasil — Gol G4](https://www.mtabrasil.com.br/2018/12/gol-g4.html) | Autor desconhecido. Não aprovado. |
+| Gol G4 (conversão) | [MTA Brasil — Gol G4](https://www.mtabrasil.com.br/2019/02/veiculo-gol-g4.html) | Autor desconhecido. Não aprovado. |
+| Gol G5 | [MTA Brasil — Gol G5](https://www.mtabrasil.com.br/2019/02/veiculo-gol-g5.html) | Autor desconhecido. Não aprovado. |
+| Saveiro G2 | [MTA Brasil — Saveiro G2](https://www.mtabrasil.com.br/2019/03/veiculo-saveiro-g2.html) | Autor desconhecido. Não aprovado. |
+| Saveiro G4 | [MTA Brasil — Saveiro G4](https://www.mtabrasil.com.br/2019/03/veiculo-saveiro-g4.html) | Autor desconhecido. Não aprovado. |
+| Saveiro Cross G6 | [MTA Brasil — Saveiro Cross Fixa](https://www.mtabrasil.com.br/2018/06/mta-sa-saveiro-cross-fixa.html) | Edição atribuída a +Homer, mas sem declaração de redistribuição e sem confirmação dos direitos do modelo-base. Em espera. |
+
+### Referências técnicas, não são pacotes de veículos
+- [Newmodels v6 Red](https://github.com/Fernando-A-Rocha/mta-add-models): resource GPL-3.0 para carregar modelos em IDs novos; a documentação recomenda MTA 1.6 Nightly recente e cliente atualizado. Serve como infraestrutura, não fornece carros brasileiros nem licencia os modelos de terceiros.
+- [ModLoader](https://github.com/Deltanic/ModLoader): ferramenta para carregar substituições de modelos; não é uma coleção de veículos e não concede direitos sobre os mods.
+- [Eagle Loader](https://github.com/BlueEagle12/MTA-Eagle-Loader): sistema de streaming de mapas e assets; não fornece modelos brasileiros nem substitui a auditoria de licenças.
+
+### Decisão desta rodada
+Nenhum novo veículo foi aprovado. As publicações encontradas não demonstram autorização suficiente para hospedar e distribuir os arquivos aos jogadores. Permanecem como prioridades de contato a Saveiro Surf + Som (ID 605) e a Saveiro GL, sem integração até confirmação escrita, identificação dos titulares e inspeção técnica dos arquivos. Nenhum ZIP foi baixado, extraído ou testado nesta rodada.
