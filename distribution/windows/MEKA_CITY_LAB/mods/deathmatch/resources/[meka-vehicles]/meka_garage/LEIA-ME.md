@@ -47,3 +47,7 @@ Nao instalar no servidor principal antes dos testes.
 - Veiculos ativos sao controlados em memoria. Em reinicio do resource/servidor, veiculos em uso podem ser recolhidos e voltam a aparecer como guardados.
 - Ainda nao ha financiamento, transferencia entre jogadores, seguro, garagem fisica, persistencia de danos ou salvamento de posicao/combustivel.
 - Esta versao ainda nao foi executada no servidor local. Teste o painel em resolucoes diferentes, clique/rolagem, compra, retirada, guarda, acesso a veiculo alheio e reinicio antes de qualquer uso publico.
+
+
+## Frota brasileira
+O catálogo ainda contém veículos originais provisórios do GTA:SA. A triagem de modelos brasileiros, critérios de licença, créditos e integração está em [docs/VEICULOS_BRASILEIROS_MEKA.md](../../../../../../docs/VEICULOS_BRASILEIROS_MEKA.md). Nenhum mod brasileiro foi incluído até agora; a prévia DX atual é uma ilustração genérica.
