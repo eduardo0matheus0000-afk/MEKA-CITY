@@ -11,37 +11,56 @@ Preparar e validar recursos de terceiros sem alterar o servidor MTA que já func
 - Licença: GPL-3.0
 - Mínimo no meta.xml da tag v6.0.1: cliente e servidor `1.6.0-9.22649.0`.
 - O recurso adiciona modelos de ped, veículo e objeto; não é um pacote de carros pronto.
-- O script `tools/prepare-meka-lab.ps1` baixa a tag oficial e prepara a pasta de laboratório. Não substitui arquivos no servidor principal.
+- Preparador: `tools/prepare-meka-lab.ps1`.
 
 ### Preparação no Windows
 
-Na pasta raiz do repositório MEKA CITY, abrir PowerShell e executar:
+Na raiz do repositório MEKA CITY, executar:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ".\tools\prepare-meka-lab.ps1"
 ```
 
-O destino será:
+Destino: `distribution/windows/MEKA_CITY_LAB/mods/deathmatch/resources/[meka-models]/newmodels_red/`.
 
-```
-distribution/windows/MEKA_CITY_LAB/mods/deathmatch/resources/[meka-models]/newmodels_red/
+Se o destino já existir, o script para sem sobrescrever. O hash SHA-256 fica registrado em `ORIGEM-NEW-MODELS.txt`.
+
+## 2. Modloader Reborn — substituição automática de modelos
+
+- Projeto oficial: https://github.com/Fernando-A-Rocha/mta-modloader-reborn
+- Versão fixada nesta preparação: **v1.2.2**, publicada em 18/09/2024.
+- Licença declarada no repositório: **GPL-3.0**.
+- O `meta.xml` declara mínimo MTA **1.6.0-9.22505.0** para cliente e servidor.
+- Reconhece arquivos DFF/TXD/COL na pasta `mods`, inclusive subpastas, e associa os nomes/IDs aos modelos GTA:SA. Suporta substituição de veículos, skins e objetos.
+- Não é um painel de seleção individual do jogador; aplica os modelos definidos pelo servidor a todos os jogadores.
+- O `meta.xml` solicita `general.ModifyOtherObjects`. A análise do código indica que essa permissão é consultada ao verificar arquivos que pertencem a outros resources. Para o teste inicial, manter todos os modelos dentro da pasta do próprio resource e **não conceder essa ACL**. Não conceder Admin.
+- O recurso carrega os modelos em lotes no cliente; testar tempo de download, FPS, colisões e conflitos com modelos que o `vrp` ou outros resources já substituam.
+
+### Preparação no Windows
+
+Na raiz do repositório MEKA CITY, executar:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ".\tools\prepare-meka-modloader-reborn.ps1"
 ```
 
-Se a pasta já existir, o script para em vez de sobrescrever. O hash SHA-256 do ZIP baixado fica registrado em `ORIGEM-NEW-MODELS.txt`.
+Destino: `distribution/windows/MEKA_CITY_LAB/mods/deathmatch/resources/[meka-models]/modloader_reborn/`.
+
+O script baixa a tag oficial v1.2.2, confere a versão interna e o `min_mta_version`, calcula SHA-256 e registra a origem. Se o destino já existir, interrompe sem sobrescrever. A licença é mantida na pasta do laboratório.
 
 ### Teste seguro
 
-1. Faça uma cópia completa da pasta do servidor MTA para uma pasta de laboratório. Não use a pasta ativa.
-2. Copie o resource preparado para a pasta `mods/deathmatch/resources/` dessa cópia.
-3. Inicie a cópia do servidor e confira a versão com o comando `ver`.
-4. No console do servidor, execute `refresh` e depois `start newmodels_red`.
-5. Se o servidor recusar a versão mínima, pare o teste; não tente contornar `min_mta_version`.
-6. Confira o log do servidor e o console F8 do cliente. O resource deve iniciar sem erros e o jogador deve conectar normalmente.
-7. Só depois disso planeje adicionar um modelo de teste em IDs reservados e numa cópia separada do mapa.
+1. Faça uma cópia completa da pasta do servidor MTA para um laboratório. Não use a pasta ativa.
+2. Copie o resource preparado para `mods/deathmatch/resources/` da cópia.
+3. Inicie o servidor de laboratório e confira a versão com `ver`.
+4. No console do servidor, execute `refresh` e depois `start modloader_reborn`.
+5. Não aprove `general.ModifyOtherObjects` nem qualquer ACL de Admin para o teste básico.
+6. Comece com um único modelo de teste, com DFF/TXD/COL obtidos legalmente e compatíveis; valide cliente, log, colisão, visual e desempenho.
+7. Se a versão mínima falhar, pare e atualize o MTA de laboratório; não remova o requisito do `meta.xml`.
 
-**Não conceda ACL de Admin.** A tag v6.0.1 declara solicitação opcional de `function.fetchRemote` para o verificador de atualização. Não aprove direitos adicionais automaticamente; o teste inicial pode ser feito sem conceder Admin.
+**Limite importante:** Modloader Reborn substitui modelos originais por ID/nome. Para adicionar veículos/skins com IDs novos, avaliar Newmodels v6 Red em teste separado. Não iniciar os dois loaders juntos até definir quais IDs cada um controla e testar conflitos.
 
-## 2. mradar — não integrar ainda
+## 3. mradar — não integrar ainda
 
 - Projeto: https://github.com/rifleh700/mradar
 - Licença do repositório: MIT.
@@ -50,7 +69,7 @@ Se a pasta já existir, o script para em vez de sobrescrever. O hash SHA-256 do 
 - O README oferece inglês, espanhol e russo, sem português brasileiro listado.
 - Antes de testar, é necessário revisar a origem/licença das fontes incluídas e identificar quais scripts do `vrp` desenham ou escondem HUD/radar.
 
-**Decisão:** manter mradar fora da pasta de recursos do laboratório por enquanto. Não iniciar junto com o `vrp` até a análise de conflito e localização ser concluída.
+**Decisão:** manter mradar fora da pasta de recursos do laboratório por enquanto.
 
 ## Critérios para aprovação
 
@@ -61,4 +80,4 @@ Se a pasta já existir, o script para em vez de sobrescrever. O hash SHA-256 do 
 - Não há conflito com os resources existentes.
 - Licença e créditos acompanham qualquer redistribuição.
 
-Status: preparação automatizada documentada; teste de execução depende de rodar a cópia de laboratório no PC Windows.
+Status: os preparadores foram criados no GitHub. A preparação dos arquivos e o teste de execução ainda dependem de rodar os scripts no PC Windows.
