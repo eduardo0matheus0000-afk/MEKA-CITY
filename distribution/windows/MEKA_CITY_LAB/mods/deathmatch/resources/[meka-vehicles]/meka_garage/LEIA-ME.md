@@ -50,4 +50,4 @@ Nao instalar no servidor principal antes dos testes.
 
 
 ## Frota brasileira
-O catálogo ainda contém veículos originais provisórios do GTA:SA. A triagem de modelos brasileiros, critérios de licença, créditos e integração está em [docs/VEICULOS_BRASILEIROS_MEKA.md](../../../../../../docs/VEICULOS_BRASILEIROS_MEKA.md). Nenhum mod brasileiro foi incluído até agora; a prévia DX atual é uma ilustração genérica.
+O catálogo ainda contém veículos originais provisórios do GTA:SA. A triagem de modelos brasileiros, critérios de licença, créditos e integração está em [docs/VEICULOS_BRASILEIROS_MEKA.md](https://github.com/eduardo0matheus0000-afk/MEKA-CITY/blob/master/docs/VEICULOS_BRASILEIROS_MEKA.md). Nenhum mod brasileiro foi incluído até agora; a prévia DX atual é uma ilustração genérica.
