@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<meta>
+    <info author="MEKA CITY" name="MEKA Teleporte de Teste" version="1.0.0" type="script" />
+    <script src="server.lua" type="server" />
+</meta>
