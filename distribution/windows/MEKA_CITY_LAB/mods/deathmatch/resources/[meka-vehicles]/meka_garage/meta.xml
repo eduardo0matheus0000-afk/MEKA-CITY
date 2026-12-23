@@ -1,6 +1,6 @@
 <meta>
-    <info author="MEKA CITY" name="MEKA Garage &amp; Dealership" version="0.3.0" type="script" />
-    <description>Concessionaria e garagem com interface DX grafite/vermelha, responsiva e persistente para o laboratorio MEKA CITY.</description>
+    <info author="MEKA CITY" name="MEKA Garage &amp; Dealership" version="0.4.0" type="script" />
+    <description>Concessionaria e garagem com interface DX grafite/vermelha com previa ilustrada de veiculos, responsiva e persistente para o laboratorio MEKA CITY.</description>
     <script src="config.lua" type="shared" />
     <script src="server.lua" type="server" />
     <script src="client.lua" type="client" />
