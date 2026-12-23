@@ -60,3 +60,12 @@ Obrigado!
 Equipe MEKA CITY
 
 **Importante:** a publicação original é uma evidência de intenção de liberação para uso com créditos, mas não substitui a confirmação dos direitos sobre o modelo-base e a redistribuição dos arquivos. Registrar a resposta/permalink antes de integrar.
+
+
+## Canal público localizado — GRAVE BRASIL MUSIC
+
+- Canal indicado em uma publicação do próprio MTA Brasil como canal do criador: https://www.youtube.com/channel/UCMVhijx1kRqWthHJYbTkiMg/videos
+- Publicação que apresenta o canal: https://www.mtabrasil.com.br/2018/03/pack-feito-pelo-grave-brasil-music.html
+- Publicação da Saveiro Surf ID 605: https://www.mtabrasil.com.br/2018/06/mta-sa-saveiro-surf-fixasom-by-homer.html
+- Situação: canal público identificado como possível caminho de contato; não foi localizada confirmação de que o canal ainda seja administrado pelo editor, nem resposta de autorização.
+- Próxima ação humana: enviar a mensagem específica acima por comentário ou contato público disponibilizado pelo próprio canal. Não usar contatos de terceiros nem presumir identidade com canais de nome parecido.
