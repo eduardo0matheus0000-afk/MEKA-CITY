@@ -171,3 +171,24 @@ Essa é a organização-alvo; as pastas só recebem recursos depois da validaç�
 - Nunca conceder Admin ou resource.* amplo para fazer um pacote funcionar. Criar ACL mínima somente após revisar o código e as permissões necessárias.
 - Conflito de autoria, arquivo protegido/compilado sem fonte ou senha de download sem licença verificável significa manter o item bloqueado.
 - Nenhum veículo ou sistema de emergência listado foi baixado, instalado ou testado no servidor MEKA nesta triagem.
+
+
+## Frota civil nacional — triagem complementar (22/12/2026)
+
+| Candidato | Evidência encontrada | Decisão para MEKA CITY |
+|---|---|---|
+| [Saveiro GL](https://www.mtabrasil.com.br/2017/03/mod-carro-saveiro-gl.html) | Publicação MTA Brasil informa 1,56 MB e que o autor original consta nas configurações do mod; origem apontada para Cabine Mods MTA. | **Primeiro candidato civil leve** para inspeção. Antes de integrar, confirmar o nome do autor nos arquivos, licença/permissão e formato de instalação. |
+| [Pack leve de carros brasileiros](https://www.mtabrasil.com.br/2017/10/pack-de-carros-leve-mta.html) | Lista Gol G3/G5/GTI, Kadett, Palio Weekend, Parati, Saveiro G3/G5, Uno e Voyage; 88 MB. Link de origem direciona a MJ Mods. | Candidato interessante pelo conjunto nacional, mas autoria/licença e IDs precisam ser verificados item por item; não importar o pack inteiro ainda. |
+| [Saveiro Cross com pancadão](https://www.mtabrasil.com.br/2016/10/mta-sa-volkswagen-saveiro-cross-com.html) | Créditos indicam Vinny3D e conversão por [F]ernandes. | Candidato secundário; confirmar licença do modelo e recursos de som antes de teste. |
+| [Pack Volkswagen — 19 carros](https://www.mtabrasil.com.br/2020/05/mtasa-pack-de-carros-volkswagen-sem-lag.html) | Publicação informa 167 MB, autor desconhecido e modelos com low-poly removido. | **Reprovado nesta etapa**: peso elevado e autoria não identificada. |
+| [Pack de 17 carros — Sr.Deluxe](https://www.mtabrasil.com.br/2020/06/mtasa-pack-de-carros.html) | 152 MB, substituição client-side, IDs listados em script; autor do pack indicado, mas autores dos modelos não detalhados. | Não integrar como pacote fechado; só considerar veículos individuais após conferir créditos e arquivos. |
+| [GTA Brasil — conversão total](https://github.com/pedrolecio/gta-brasil) | Repositório público declara GPL-3.0 e possui arquivo de créditos. Inclui veículos brasileiros, mas é uma conversão para GTA San Andreas, não resource MTA pronto. | **Fonte de referência/conversão**, não instalar diretamente. Conferir créditos por modelo e adaptar/testar cada veículo em resource MTA separado, respeitando GPL-3.0. |
+| [MixMods — carros brasileiros stock](https://www.mixmods.com.br/gta-sa/carros-brasileiros-stock/) | Índice editorial de modelos nacionais, com créditos e requisitos variáveis; alguns usam sistemas como VehFuncs/ImVehFt. | Usar para descobrir modelos e autores. Não presumir compatibilidade MTA nem redistribuição autorizada. |
+
+### Decisão de frota civil inicial
+
+- Prioridade de inspeção: Saveiro GL leve; depois selecionar individualmente Gol, Uno, Palio, Corsa/Kadett e picape/utilitário de fontes com autoria identificável.
+- Evitar packs grandes sem autoria clara e modelos com dependências de GTA modificado que não existam no MTA.
+- O GTA Brasil GPL-3.0 é uma fonte promissora para pesquisa e conversão, mas cada modelo precisa ter créditos próprios conferidos e ser empacotado como resource MTA com meta.xml, arquivos DFF/TXD/COL e handling apenas quando aplicável.
+- Não substituir veículos do mapa inteiro de uma vez. Primeiro testar um veículo em ID reservado/ambiente de laboratório, depois validar colisão, handling, textura, LOD, consumo de memória e sincronização entre dois clientes.
+- Nenhum arquivo desta lista foi baixado, convertido ou instalado no servidor MEKA nesta triagem.
