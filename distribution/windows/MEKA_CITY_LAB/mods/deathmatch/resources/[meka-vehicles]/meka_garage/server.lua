@@ -184,6 +184,17 @@ end)
 
 
 -- Lista privada dos veiculos da conta autenticada.
+addEvent("mekaGarage:requestCatalog", true)
+addEventHandler("mekaGarage:requestCatalog", resourceRoot, function()
+    local player = client
+    if not isElement(player) then return end
+    if not dealerInside[player] then
+        notify(player, "Va ate a concessionaria para abrir o catalogo.")
+        return
+    end
+    triggerClientEvent(player, "mekaGarage:open", resourceRoot, MEKA_GARAGE.catalog)
+end)
+
 addEvent("mekaGarage:requestOwned", true)
 addEventHandler("mekaGarage:requestOwned", resourceRoot, function()
     local player = client
