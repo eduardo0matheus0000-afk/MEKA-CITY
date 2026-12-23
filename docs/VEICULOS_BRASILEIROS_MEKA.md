@@ -71,3 +71,13 @@ A estrutura acima é um padrão futuro, não indica que os arquivos de veículos
 
 ## Próxima validação necessária
 Prioridade A: pedir confirmação por escrito a GRAVE BRASIL MUSIC / +Homer sobre a Saveiro Surf (ID 605), incluindo autorização para redistribuir os arquivos aos jogadores e confirmação de direitos do modelo-base. Prioridade B: identificar o autor original da Saveiro GL e solicitar autorização ao titular. A Saveiro Cross G6 fica em espera até autorização. Nenhuma delas deve ser integrada antes de confirmação e inspeção. Até receber resposta e inspecionar os arquivos, nenhuma delas deve ser integrada.
+
+
+## Critério adicional da fonte de publicação
+A própria página de envio do MTA Brasil informa que modificações de veículos/skins/armas podem ser recusadas quando não é identificada a relação do postador com o mod (por exemplo, criação ou edição), e que conversões simples não bastam. Também informa que publicações cujo download dependa apenas de Discord são rejeitadas. Isso reforça que a MEKA CITY deve exigir identificação dos autores originais e dos responsáveis pela edição/conversão, além de autorização específica para redistribuição: [MTA Brasil — Enviar Mods](https://site.mtabrasil.com.br/publicacoes/).
+
+## Atualização da triagem — 22/12/2026
+- **Saveiro Surf + Som (ID 605):** continua como primeira opção para contato, pois a publicação atribui a edição a GRAVE BRASIL MUSIC / +Homer e declara liberação mantendo créditos. Ainda falta confirmação de que o editor pode autorizar também o modelo-base e a distribuição dos arquivos pelo servidor. Fonte: [publicação da Saveiro Surf](https://www.mtabrasil.com.br/2018/06/mta-sa-saveiro-surf-fixasom-by-homer.html).
+- **Saveiro GL:** a publicação informa que o autor original está nas configurações do mod, mas o arquivo ainda não foi obtido/inspecionado. Fonte: [publicação da Saveiro GL](https://www.mtabrasil.com.br/2017/03/mod-carro-saveiro-gl.html).
+- **Saveiro G4/G2:** ficam descartadas enquanto a própria publicação indicar autor desconhecido. Fontes: [Saveiro G4](https://www.mtabrasil.com.br/2019/03/veiculo-saveiro-g4.html) e [Saveiro G2](https://www.mtabrasil.com.br/2019/03/veiculo-saveiro-g2.html).
+- **Decisão:** nenhuma opção atualmente reúne evidência suficiente para ser empacotada e redistribuída pela MEKA CITY. Não houve download, inspeção de arquivos nem teste em jogo nesta etapa.
