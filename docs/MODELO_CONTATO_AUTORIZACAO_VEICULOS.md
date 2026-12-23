@@ -41,3 +41,22 @@ Preencher somente após resposta recebida:
 - Evidência/permalink da autorização:
 
 Não considerar silêncio, postagem em blog ou simples link de download como autorização expressa de redistribuição.
+
+
+## Mensagem específica — Saveiro Surf + Som (ID 605)
+Enviar ao perfil público do editor identificado na publicação como GRAVE BRASIL MUSIC / +Homer:
+
+Olá, +Homer! Tudo bem?
+
+Sou da equipe do servidor MEKA CITY, um projeto brasileiro de MTA:SA roleplay. Encontramos sua publicação da Saveiro Surf fixa + som (ID 605), na qual você informa que liberou o veículo mantendo os créditos.
+
+Gostaríamos de confirmar diretamente com você se podemos incluir os arquivos dessa Saveiro no nosso servidor e hospedá-los para download automático pelos jogadores. Também precisamos confirmar se você possui autorização do autor do modelo-base para essa redistribuição ou se devemos solicitar autorização a outro titular.
+
+Manteremos todos os créditos e não venderemos o arquivo separadamente. Se houver condições específicas, nome de crédito ou restrições, vamos respeitá-las.
+
+Você autoriza expressamente o uso no servidor e a distribuição dos arquivos aos jogadores? Pode também indicar os créditos completos do modelo original, edição e conversão?
+
+Obrigado!
+Equipe MEKA CITY
+
+**Importante:** a publicação original é uma evidência de intenção de liberação para uso com créditos, mas não substitui a confirmação dos direitos sobre o modelo-base e a redistribuição dos arquivos. Registrar a resposta/permalink antes de integrar.
