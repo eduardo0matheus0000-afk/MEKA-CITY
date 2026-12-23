@@ -101,3 +101,18 @@ Os itens abaixo foram encontrados em publicações da comunidade MTA Brasil. Sã
 
 ### Lista comunitária de código aberto
 - [awesome-mta-sa](https://github.com/AlexRazor1337/awesome-mta-sa) reúne recursos, bibliotecas, gamemodes e mapas gratuitos/de código aberto. É um índice de descoberta, não certificação: conferir a licença do repositório original e as dependências de cada projeto antes de usar.
+
+
+### Modloader Reborn — auditoria técnica (22/12/2026)
+
+- Repositório: [Fernando-A-Rocha/mta-modloader-reborn](https://github.com/Fernando-A-Rocha/mta-modloader-reborn).
+- Última release identificada: **v1.2.2**, publicada em 18/09/2024; não é correto chamá-la de lançamento recente em 2026.
+- Licença declarada: **GPL-3.0**.
+- O `meta.xml` da versão v1.2.2 exige MTA mínimo `1.6.0-9.22505.0` para cliente e servidor.
+- Suporta substituição automática de modelos de veículos, skins e objetos por nome ou ID. Procura DFF/TXD/COL dentro da pasta `mods`, inclusive subpastas; não possui painel para o jogador escolher individualmente.
+- O `meta.xml` solicita `general.ModifyOtherObjects`. No código analisado, a permissão é consultada ao verificar arquivos externos pertencentes a outros resources. O teste inicial deve manter os modelos dentro da própria pasta do resource e não conceder essa ACL nem Admin.
+- O código carrega os modelos em lotes no cliente, com configurações de quantidade por lote e intervalo. Testar o tempo de carregamento e desempenho com poucos modelos antes de ampliar.
+- Preparador isolado criado em `tools/prepare-meka-modloader-reborn.ps1`; fixa a tag v1.2.2, confere versão e requisito mínimo, calcula SHA-256 e não sobrescreve destino existente.
+- Manual de teste: `docs/TESTE_LAB_MODELOS_HUD.md`.
+
+**Decisão:** aprovado apenas para preparação e teste em laboratório. Não foi baixado nem instalado pelo assistente no PC do usuário e não foi iniciado no servidor. Não rodar junto com Newmodels v6 Red até separar os IDs e testar colisões/conflitos.
