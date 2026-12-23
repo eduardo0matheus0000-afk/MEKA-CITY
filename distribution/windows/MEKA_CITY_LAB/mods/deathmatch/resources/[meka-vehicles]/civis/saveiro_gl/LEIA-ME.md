@@ -1,26 +1,39 @@
 # MEKA CITY — Saveiro GL (staging)
 
-Status: aguardando arquivo original. Esta pasta **não é um resource instalável** e não contém modelo de veículo.
+<badge>AGUARDANDO AUTORIZAÇÃO E ARQUIVOS</badge>
 
-## Arquivos esperados após autorização e inspeção
+Esta pasta é somente uma área de preparação. Não é um resource instalável e ainda não contém DFF/TXD/COL.
 
-- modelo .dff
-- textura .txd (pode haver mais de uma)
-- colisão separada .col, se o modelo realmente exigir
-- meta.xml com os arquivos corretos e scripts client-side necessários
-- CREDITOS.txt com autor original, conversor, fonte e licença/permissão
+## Fonte investigada
+- [MTA Brasil — MOD Carro Saveiro GL](https://www.mtabrasil.com.br/2017/03/mod-carro-saveiro-gl.html), publicação de 11/03/2017.
+- A publicação informa que o autor original está nas configurações do mod e aponta para [Cabine Mods MTA](http://cabine-mods-mta.blogspot.com/2017/03/mod-carro-saveiro-gl.html).
+- A página de origem não ficou acessível na pesquisa atual. Não foi possível conferir os créditos internos, o arquivo ou a licença.
+- Tamanho informado pela publicação: 1,56 MB. Esse dado não substitui inspeção técnica.
 
-## Regras antes de montar o resource
+## Situação
+- [ ] Identificar o autor original nas configurações/créditos do arquivo.
+- [ ] Confirmar autorização expressa para uso no servidor MEKA CITY.
+- [ ] Confirmar autorização para distribuir os arquivos aos jogadores.
+- [ ] Inspecionar o ZIP sem executar programas desconhecidos.
+- [ ] Identificar DFF, TXD, COL, ID de substituição e dependências.
+- [ ] Calcular SHA-256 e registrar créditos/licença.
+- [ ] Testar no laboratório MTA 1.6 antes de integrar.
 
-1. Não renomear nem substituir veículos do servidor principal.
-2. Não escolher ID de veículo por tentativa; conferir o ID reservado e o sistema de modelos usado pela MEKA.
-3. Não incluir EXE, DLL, instaladores ou scripts compilados desconhecidos.
-4. Não conceder ACL Admin a este resource.
-5. Conferir autoria/licença e hashes SHA-256 dos arquivos recebidos.
-6. Testar isoladamente em MEKA_CITY_LAB, primeiro com um cliente e depois com dois clientes.
+## Arquivos esperados após aprovação
+- Modelo .dff
+- Textura .txd (pode haver mais de uma)
+- Colisão .col, se necessária
+- meta.xml e scripts client-side necessários
+- CREDITOS.txt com autor original, conversor, fonte e autorização/licença
 
-## Como avançar
+## Segurança e compatibilidade
+1. Não executar EXE, DLL, BAT, PowerShell ou instaladores desconhecidos.
+2. Não conceder ACL Admin ao resource.
+3. Não escolher ID por tentativa; conferir o ID e o gerenciador de modelos adotado pela MEKA.
+4. Não substituir modelos no servidor principal antes de testar no laboratório.
+5. Se autoria ou autorização não puderem ser confirmadas, descartar este candidato.
 
-Enviar o ZIP original da Saveiro GL para inspeção. Se o arquivo não puder ser obtido ou a licença não puder ser confirmada, descartar este candidato e escolher outro com autorização clara.
+## Alternativa em avaliação
+A [Saveiro Surf fixa + som de +Homer](https://www.mtabrasil.com.br/2018/06/mta-sa-saveiro-surf-fixasom-by-homer.html) tem uma declaração pública de liberação mantendo créditos, mas ainda é necessário confirmar os direitos do modelo-base.
 
-Referência: https://www.mtabrasil.com.br/2017/03/mod-carro-saveiro-gl.html
+Catálogo e critérios gerais: [VEICULOS_BRASILEIROS_MEKA.md](https://github.com/eduardo0matheus0000-afk/MEKA-CITY/blob/master/docs/VEICULOS_BRASILEIROS_MEKA.md)
