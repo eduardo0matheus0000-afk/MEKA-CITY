@@ -116,3 +116,26 @@ Os itens abaixo foram encontrados em publicações da comunidade MTA Brasil. Sã
 - Manual de teste: `docs/TESTE_LAB_MODELOS_HUD.md`.
 
 **Decisão:** aprovado apenas para preparação e teste em laboratório. Não foi baixado nem instalado pelo assistente no PC do usuário e não foi iniciado no servidor. Não rodar junto com Newmodels v6 Red até separar os IDs e testar colisões/conflitos.
+
+
+## Triagem de veículos brasileiros — 22/12/2026
+
+| Candidato | Evidência pública | Avaliação para MEKA CITY |
+|---|---|---|
+| [Pack de viaturas leves — MTA Brasil](https://www.mtabrasil.com.br/2020/08/mtasa-pack-de-viaturas-leves.html) | A publicação lista S10 PRF, Spin PMESP, Voyage GCM e Ranger PMERJ; o publicador declara que apenas converteu os modelos. | Boa seleção temática e tamanhos individuais informados como leves, mas autoria dos modelos originais precisa ser rastreada. **Não redistribuir nem integrar antes de confirmar créditos e autorização.** |
+| [Pack PMESP v1 Low Poly — Davi](https://www.mtabrasil.com.br/2020/09/pack-pmesp-v1-low-poly-leve-by-davi.html) | Chevrolet Spin, Chevrolet Blazer e uma skin; anunciado como low-poly/leve. | Candidato para laboratório depois de verificar origem dos modelos, IDs e licença. |
+| [Pack PMESP v2 Low Poly — Davi](https://www.mtabrasil.com.br/2020/09/pack-pmesp-v2-low-poly-leve-by-davi.html) | Spacefox, Chevrolet S10 e uma skin. | Candidato para laboratório; mesmos requisitos de autoria/licença e auditoria técnica. |
+| [Pack de motos — Sr.Deluxe](https://www.mtabrasil.com.br/2020/06/mtasa-pack-de-moto.html) | Três motos, 25 MB, substituição no cliente; IDs indicados no script. | Candidato secundário; conferir IDs, arquivos e créditos antes de uso. |
+| [Jetta sem placa leve](https://www.mtabrasil.com.br/2022/03/jetta-sem-placa-leve-mta-sa.html) | Publicação descreve customização de rodas e vidros, tamanho aproximado de 9 MB no MTA. | Candidato civil; conferir se é resource MTA ou substituição client-side e validar direitos do modelo. |
+| [Pack carros e motos com placas brasileiras — MTA Resources 1.6](https://www.mtaresources.com.br/resource/99-pack-de-carros-e-mots-mta-sa) | Página informa publicação em 09/07/2026 e anuncia veículos com placas brasileiras. Download exige autenticação; não exibe autoria/licença/arquivos nesta consulta. | Mais atual na descrição, mas **bloqueado** até identificar autores, termos de uso, formato e conteúdo do pacote. |
+| [Chevrolet S10 PMESP — LibertyCity](https://libertycity.net/files/gta-san-andreas/243853-chevrolet-s10-pmesp.html) | Página lista upload em 30/09/2026 e vários créditos de autores/modelos. É um mod de GTA San Andreas, não um resource MTA validado. | Referência visual para procurar autorização e versão MTA; não instalar diretamente no servidor. |
+| [Vídeo PMESP — Gustavo Gomes](https://www.youtube.com/watch?v=46vLadJ-e2o) | Publicado em 02/01/2026; descrição lista créditos de diversos autores de viaturas e skins. | Fonte para rastrear autores e pedir autorização; não é um pacote validado para redistribuição. |
+
+### Seleção inicial e regras de aprovação
+
+1. Priorizar para avaliação os packs PMESP low-poly do Davi e o pack de viaturas leves, pois descrevem modelos específicos e foco em baixo peso.
+2. Para veículos civis, procurar modelos individuais com autor e licença claros antes de adotar packs grandes.
+3. O pack de motos é candidato, mas só após mapear os IDs e confirmar que não substitui veículos que o gamemode já utiliza.
+4. Não considerar contagem de downloads, título "HD", visualização de página ou data recente como prova de qualidade, segurança ou licença.
+5. Cada veículo deverá ser inspecionado em DFF/TXD/COL, tamanho, colisão, handling, iluminação, portas/peças, LOD, ID/modelo e dependências. Testar um por vez em servidor de laboratório.
+6. Nenhum desses arquivos foi baixado, validado ou incorporado nesta triagem. Publicações que apenas convertem ou republicam modelos não comprovam direito de redistribuição.
